@@ -16,9 +16,10 @@ import {
 const BASE_URL =
   'https://apis.data.go.kr/B552657/ErmctInsttInfoInqireService/getParmacyListInfoInqire';
 
-function extractDong(addr) {
+function extractDong(addr, fallbackSido = '') {
   const m = String(addr || '').match(/([가-힣0-9]+(동|읍|면))/);
-  return m ? m[1] : '세종시';
+  if (m) return m[1];
+  return fallbackSido ? fallbackSido.replace(/특별자치시|특별자치도|특별시|광역시/g, '') : '지역 정보 없음';
 }
 
 function buildWeeklySchedule(item) {
@@ -32,7 +33,7 @@ function buildWeeklySchedule(item) {
   return weekly;
 }
 
-function normalizePharmacy(item, index, userLat, userLng, kst) {
+function normalizePharmacy(item, index, userLat, userLng, kst, fallbackSido = '') {
   const sKey = `dutyTime${kst.dayNum}s`;
   const cKey = `dutyTime${kst.dayNum}c`;
   const startRaw = item[sKey];
@@ -93,7 +94,7 @@ function normalizePharmacy(item, index, userLat, userLng, kst) {
   return {
     id: item.hpid || `api_p_${index}`,
     name: item.dutyName || '이름 미기재 약국',
-    dong: extractDong(item.dutyAddr),
+    dong: extractDong(item.dutyAddr, fallbackSido),
     address: item.dutyAddr || '주소 정보 없음',
     phone: item.dutyTel1 || '',
     lat,
@@ -139,17 +140,23 @@ export default async function handler(req, res) {
   const userLat = req.query.lat !== undefined && req.query.lat !== '' ? Number(req.query.lat) : null;
   const userLng = req.query.lng !== undefined && req.query.lng !== '' ? Number(req.query.lng) : null;
 
-  const params = new URLSearchParams();
-  params.set('Q0', sido);
-  if (sigungu) params.set('Q1', sigungu);
-  if (qName) params.set('QN', qName);
-  params.set('pageNo', String(pageNo));
-  params.set('numOfRows', String(numOfRows));
+  const SIDO_FALLBACK_MAP = {
+    강원특별자치도: ['강원도'],
+    강원도: ['강원특별자치도'],
+    전북특별자치도: ['전라북도'],
+    전라북도: ['전북특별자치도'],
+  };
 
-  // 인증키는 이중 인코딩 방지를 위해 정규화된 문자열을 직접 결합
-  const targetUrl = `${BASE_URL}?serviceKey=${encodedKey}&${params.toString()}`;
+  async function fetchBySido(targetSido) {
+    const params = new URLSearchParams();
+    params.set('Q0', targetSido);
+    if (sigungu) params.set('Q1', sigungu);
+    if (qName) params.set('QN', qName);
+    params.set('pageNo', String(pageNo));
+    params.set('numOfRows', String(numOfRows));
 
-  try {
+    // 인증키는 이중 인코딩 방지를 위해 정규화된 문자열을 직접 결합
+    const targetUrl = `${BASE_URL}?serviceKey=${encodedKey}&${params.toString()}`;
     const response = await fetch(targetUrl, {
       headers: { Accept: 'application/xml, application/json;q=0.9' },
       signal: AbortSignal.timeout(9000),
@@ -160,7 +167,6 @@ export default async function handler(req, res) {
       throw new Error(`HTTP ${response.status}`);
     }
 
-    let rawItems = [];
     const trimmed = rawText.trim();
     if (trimmed.startsWith('{')) {
       const json = JSON.parse(trimmed);
@@ -169,25 +175,43 @@ export default async function handler(req, res) {
         throw new Error(json?.response?.header?.resultMsg || `API 코드 ${resultCode}`);
       }
       const raw = json?.response?.body?.items?.item;
-      rawItems = Array.isArray(raw) ? raw : raw ? [raw] : [];
-    } else {
-      const header = parseXmlHeader(rawText);
-      if (header.returnAuthMsg) {
-        throw new Error(header.returnAuthMsg);
+      return Array.isArray(raw) ? raw : raw ? [raw] : [];
+    }
+
+    const header = parseXmlHeader(rawText);
+    if (header.returnAuthMsg) {
+      throw new Error(header.returnAuthMsg);
+    }
+    if (header.resultCode && header.resultCode !== '00') {
+      throw new Error(header.resultMsg || `XML 오류 코드 ${header.resultCode}`);
+    }
+    return parseXmlItems(rawText);
+  }
+
+  try {
+    let usedSido = sido;
+    let rawItems = await fetchBySido(sido);
+
+    // 강원특별자치도/강원도, 전북특별자치도/전라북도 명칭 차이로 0건일 때 구/신 명칭으로 자동 재조회
+    if (rawItems.length === 0 && SIDO_FALLBACK_MAP[sido]) {
+      for (const altSido of SIDO_FALLBACK_MAP[sido]) {
+        const retryItems = await fetchBySido(altSido);
+        if (retryItems.length > 0) {
+          usedSido = altSido;
+          rawItems = retryItems;
+          break;
+        }
       }
-      if (header.resultCode && header.resultCode !== '00') {
-        throw new Error(header.resultMsg || `XML 오류 코드 ${header.resultCode}`);
-      }
-      rawItems = parseXmlItems(rawText);
     }
 
     const kst = getKstNow();
-    const items = rawItems.map((it, idx) => normalizePharmacy(it, idx, userLat, userLng, kst));
+    const items = rawItems.map((it, idx) => normalizePharmacy(it, idx, userLat, userLng, kst, usedSido));
 
     return res.status(200).json({
       ok: true,
       source: 'live',
-      sido,
+      sido: usedSido,
+      requestedSido: sido,
       count: items.length,
       items,
     });

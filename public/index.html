@@ -414,12 +414,21 @@
             <select id="sidoSelect" class="sido-select" aria-label="시도 선택">
               <option value="세종특별자치시">세종시</option>
               <option value="서울특별시">서울시</option>
-              <option value="대전광역시">대전시</option>
-              <option value="경기도">경기도</option>
               <option value="부산광역시">부산시</option>
+              <option value="대구광역시">대구시</option>
               <option value="인천광역시">인천시</option>
-              <option value="충청남도">충남</option>
+              <option value="광주광역시">광주시</option>
+              <option value="대전광역시">대전시</option>
+              <option value="울산광역시">울산시</option>
+              <option value="경기도">경기도</option>
+              <option value="강원특별자치도">강원</option>
               <option value="충청북도">충북</option>
+              <option value="충청남도">충남</option>
+              <option value="전북특별자치도">전북</option>
+              <option value="전라남도">전남</option>
+              <option value="경상북도">경북</option>
+              <option value="경상남도">경남</option>
+              <option value="제주특별자치도">제주</option>
             </select>
             <div class="search-box">
               <svg class="search-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -857,7 +866,7 @@
     // =========================================================================
     async function fetchPharmacies() {
       const sido = document.getElementById('sidoSelect').value;
-      document.getElementById('pharmacySectionTitle').textContent = `${sido.replace('특별자치시','').replace('특별시','').replace('광역시','')} 약국`;
+      document.getElementById('pharmacySectionTitle').textContent = `${sido.replace('특별자치시','').replace('특별자치도','').replace('특별시','').replace('광역시','')} 약국`;
       setInlineMsg('pharmacyStatusMsg', '공공데이터포털 약국 정보를 불러오는 중...', true);
 
       try {
