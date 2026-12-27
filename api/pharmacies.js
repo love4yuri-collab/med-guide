@@ -134,12 +134,17 @@ export default async function handler(req, res) {
       source: 'fallback',
       reason: 'MISSING_API_KEY',
       message: 'DATA_GO_KR_SERVICE_KEY 환경변수가 설정되지 않아 데모 데이터로 표시합니다.',
+      pageNo: 1,
+      numOfRows: 60,
+      totalCount: 0,
+      hasMore: false,
       items: [],
     });
   }
 
   const sido = String(req.query.sido || process.env.DEFAULT_SIDO || '세종특별자치시').trim();
-  const sigungu = String(req.query.sigungu || '').trim();
+  const rawSigungu = String(req.query.sigungu ?? req.query.q1 ?? '').trim();
+  const sigungu = rawSigungu === '전체' ? '' : rawSigungu;
   const qName = String(req.query.q || '').trim();
   const numOfRows = Math.min(Number(req.query.numOfRows || 60) || 60, 100);
   const pageNo = Math.max(Number(req.query.pageNo || 1) || 1, 1);
@@ -182,7 +187,9 @@ export default async function handler(req, res) {
         throw new Error(json?.response?.header?.resultMsg || `API 코드 ${resultCode}`);
       }
       const raw = json?.response?.body?.items?.item;
-      return Array.isArray(raw) ? raw : raw ? [raw] : [];
+      const rawItems = Array.isArray(raw) ? raw : raw ? [raw] : [];
+      const totalCount = Number(json?.response?.body?.totalCount ?? rawItems.length) || 0;
+      return { rawItems, totalCount };
     }
 
     const header = parseXmlHeader(rawText);
@@ -192,20 +199,24 @@ export default async function handler(req, res) {
     if (header.resultCode && header.resultCode !== '00') {
       throw new Error(header.resultMsg || `XML 오류 코드 ${header.resultCode}`);
     }
-    return parseXmlItems(rawText);
+    const rawItems = parseXmlItems(rawText);
+    const tcMatch = rawText.match(/<totalCount>([\s\S]*?)<\/totalCount>/i);
+    const totalCount = tcMatch ? Number(tcMatch[1].trim()) || 0 : rawItems.length;
+    return { rawItems, totalCount };
   }
 
   try {
     let usedSido = sido;
-    let rawItems = await fetchBySido(sido);
+    let { rawItems, totalCount } = await fetchBySido(sido);
 
     // 강원특별자치도/강원도, 전북특별자치도/전라북도 명칭 차이로 0건일 때 구/신 명칭으로 자동 재조회
     if (rawItems.length === 0 && SIDO_FALLBACK_MAP[sido]) {
       for (const altSido of SIDO_FALLBACK_MAP[sido]) {
-        const retryItems = await fetchBySido(altSido);
-        if (retryItems.length > 0) {
+        const retry = await fetchBySido(altSido);
+        if (retry.rawItems.length > 0) {
           usedSido = altSido;
-          rawItems = retryItems;
+          rawItems = retry.rawItems;
+          totalCount = retry.totalCount;
           break;
         }
       }
@@ -213,12 +224,18 @@ export default async function handler(req, res) {
 
     const kst = getKstNow();
     const items = rawItems.map((it, idx) => normalizePharmacy(it, idx, userLat, userLng, kst, usedSido));
+    const hasMore = pageNo * numOfRows < totalCount;
 
     return res.status(200).json({
       ok: true,
       source: 'live',
       sido: usedSido,
       requestedSido: sido,
+      sigungu,
+      pageNo,
+      numOfRows,
+      totalCount,
+      hasMore,
       count: items.length,
       items,
     });
@@ -228,6 +245,10 @@ export default async function handler(req, res) {
       source: 'fallback',
       reason: 'UPSTREAM_ERROR',
       message: `국립중앙의료원 API 호출 실패(${err?.message || '알 수 없는 오류'}). 데모 데이터로 표시합니다.`,
+      pageNo,
+      numOfRows,
+      totalCount: 0,
+      hasMore: false,
       items: [],
     });
   }
