@@ -1,0 +1,14 @@
+{
+  "name": "sejong-med-guide-vercel",
+  "version": "1.0.0",
+  "description": "우리동네 복약·야간약국 안심 가이드 - 공공데이터포털(data.go.kr) 기반 PWA 및 Vercel Serverless Functions 배포 패키지",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vercel dev",
+    "check": "node --check api/_utils.js api/pharmacies.js api/drugs.js api/dur.js"
+  },
+  "engines": {
+    "node": ">=18.x"
+  }
+}

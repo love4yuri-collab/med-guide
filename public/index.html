@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0d9488" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="안심약국" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/icon.svg" />
+  <title>우리동네 복약·야간약국 안심 가이드</title>
+  <style>
+    :root {
+      --bg: #eef5f4;
+      --surface: #ffffff;
+      --surface-soft: #f4faf9;
+      --surface-muted: #f1f5f9;
+      --teal-900: #115e59;
+      --teal-700: #0f766e;
+      --teal-600: #0d9488;
+      --teal-500: #14b8a6;
+      --teal-100: #ccfbf1;
+      --teal-50: #f0fdfa;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --border-teal: #b9e6e0;
+      --amber-bg: #fffbeb;
+      --amber-border: #fde68a;
+      --amber-text: #92400e;
+      --rose-bg: #fef2f2;
+      --rose-border: #fecaca;
+      --rose-text: #991b1b;
+      --blue-bg: #eff6ff;
+      --blue-border: #bfdbfe;
+      --blue-text: #1e40af;
+      --green-bg: #ecfdf5;
+      --green-border: #a7f3d0;
+      --green-text: #065f46;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.07);
+      --shadow-app: 0 16px 48px rgba(15, 118, 110, 0.12);
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --radius-pill: 9999px;
+      --nav-height: 70px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      height: 100%;
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif;
+      background: linear-gradient(160deg, #e7f4f2 0%, #f4f7f8 55%, #e6f2f0 100%);
+      color: var(--text-primary);
+      line-height: 1.5;
+      font-size: 15px;
+      overflow-x: hidden;
+    }
+
+    button, input, select { font-family: inherit; font-size: inherit; color: inherit; }
+    button { cursor: pointer; border: none; background: none; }
+    a { text-decoration: none; color: inherit; }
+
+    .app-wrapper { min-height: 100%; display: flex; justify-content: center; }
+    @media (min-width: 560px) { .app-wrapper { padding: 18px 16px 28px; } }
+
+    .app-shell {
+      width: 100%;
+      max-width: 460px;
+      min-height: 100vh;
+      background: var(--surface);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    @media (min-width: 560px) {
+      .app-shell {
+        min-height: calc(100vh - 46px);
+        border-radius: 28px;
+        box-shadow: var(--shadow-app);
+        border: 1px solid rgba(15, 118, 110, 0.12);
+      }
+    }
+
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px 12px;
+    }
+
+    .header-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-icon {
+      width: 38px; height: 38px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--teal-600), var(--teal-700));
+      color: #fff; display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; box-shadow: 0 4px 12px rgba(13, 148, 136, 0.28);
+    }
+    .brand-text { min-width: 0; }
+    .brand-title { font-size: 15.5px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-subtitle { font-size: 11.5px; color: var(--teal-700); font-weight: 600; display: flex; align-items: center; gap: 5px; margin-top: 1px; }
+
+    .source-badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 10.5px; font-weight: 800;
+      padding: 4px 8px; border-radius: var(--radius-pill);
+      white-space: nowrap; flex-shrink: 0;
+      border: 1px solid var(--border);
+      background: var(--surface-muted); color: var(--text-secondary);
+    }
+    .source-badge.live { background: var(--green-bg); color: var(--green-text); border-color: var(--green-border); }
+    .source-badge.demo { background: var(--amber-bg); color: var(--amber-text); border-color: var(--amber-border); }
+    .source-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+    .notice-banner {
+      margin-top: 10px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border-teal);
+      border-radius: var(--radius-sm);
+      padding: 7px 10px;
+      display: flex; align-items: flex-start; gap: 7px;
+      font-size: 11.5px; color: var(--teal-900); line-height: 1.4;
+    }
+    .notice-banner svg { flex-shrink: 0; margin-top: 1px; color: var(--teal-600); }
+
+    .app-main { flex: 1; padding: 14px 16px calc(var(--nav-height) + 26px); background: #f8fbfb; overflow-y: auto; }
+    .tab-panel { display: none; animation: fadeIn 0.22s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .section-head { display: flex; align-items: center; justify-content: space-between; margin: 14px 0 10px; gap: 8px; }
+    .section-title { font-size: 15px; font-weight: 800; color: var(--text-primary); letter-spacing: -0.015em; display: flex; align-items: center; gap: 6px; }
+    .section-count { font-size: 12px; font-weight: 700; color: var(--teal-700); background: var(--teal-50); padding: 2px 8px; border-radius: var(--radius-pill); }
+
+    .search-row { display: flex; gap: 7px; align-items: stretch; }
+    .sido-select {
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      padding: 0 9px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--teal-900);
+      outline: none;
+      max-width: 108px;
+      flex-shrink: 0;
+    }
+    .search-box {
+      flex: 1; min-width: 0;
+      position: relative; display: flex; align-items: center;
+      background: var(--surface); border: 1.5px solid var(--border);
+      border-radius: var(--radius-md); padding: 0 10px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .search-box:focus-within { border-color: var(--teal-600); box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.12); }
+    .search-box svg.search-icon { color: var(--text-muted); flex-shrink: 0; }
+    .search-input { width: 100%; border: none; outline: none; background: transparent; padding: 11px 7px; font-size: 14px; }
+    .search-input::placeholder { color: #94a3b8; }
+    .clear-btn { display: none; width: 22px; height: 22px; border-radius: 50%; background: #e2e8f0; color: #475569; align-items: center; justify-content: center; flex-shrink: 0; font-size: 14px; }
+    .clear-btn.visible { display: inline-flex; }
+
+    .api-inline-msg {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 11.8px;
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      color: var(--amber-text);
+      display: none;
+      line-height: 1.4;
+    }
+    .api-inline-msg.live { background: var(--green-bg); border-color: var(--green-border); color: var(--green-text); }
+    .api-inline-msg.show { display: block; }
+
+    .chips-row { display: flex; gap: 7px; overflow-x: auto; padding: 10px 0 4px; scrollbar-width: none; }
+    .chips-row::-webkit-scrollbar { display: none; }
+    .chip {
+      padding: 7px 13px; border-radius: var(--radius-pill);
+      font-size: 12.5px; font-weight: 700;
+      background: var(--surface); color: var(--text-secondary);
+      border: 1px solid var(--border); white-space: nowrap; flex-shrink: 0;
+      transition: all 0.16s ease;
+    }
+    .chip.active { background: var(--teal-600); color: #fff; border-color: var(--teal-600); box-shadow: 0 3px 10px rgba(13, 148, 136, 0.24); }
+
+    .control-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-top: 8px; padding: 8px 11px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); gap: 8px;
+    }
+    .control-label { font-size: 12px; color: var(--text-secondary); font-weight: 600; display: flex; align-items: center; gap: 5px; min-width: 0; }
+    .control-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+    .gps-btn {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 5px 9px; border-radius: var(--radius-pill);
+      background: var(--teal-50); color: var(--teal-700);
+      border: 1px solid var(--border-teal);
+      font-size: 11.5px; font-weight: 800;
+    }
+    .gps-btn.active { background: var(--teal-600); color: #fff; border-color: var(--teal-600); }
+
+    .toggle-btn { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 700; color: var(--teal-700); }
+    .toggle-switch { width: 34px; height: 20px; border-radius: 999px; background: #cbd5e1; position: relative; transition: background 0.2s ease; }
+    .toggle-switch::after {
+      content: ''; position: absolute; top: 3px; left: 3px; width: 14px; height: 14px;
+      border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+      transition: transform 0.2s ease;
+    }
+    .toggle-switch.on { background: var(--teal-600); }
+    .toggle-switch.on::after { transform: translateX(14px); }
+
+    .card-list { display: flex; flex-direction: column; gap: 11px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 15px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .card:hover { border-color: var(--border-teal); box-shadow: var(--shadow-md); }
+
+    .pharmacy-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .pharmacy-name-wrap { min-width: 0; }
+    .pharmacy-name { font-size: 15.5px; font-weight: 800; color: var(--text-primary); letter-spacing: -0.015em; }
+    .pharmacy-dong { font-size: 12px; color: var(--text-muted); font-weight: 600; margin-top: 1px; }
+
+    .status-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 800; padding: 4px 8px; border-radius: var(--radius-pill); white-space: nowrap; flex-shrink: 0; }
+    .status-open { background: var(--green-bg); color: var(--green-text); border: 1px solid var(--green-border); }
+    .status-night { background: var(--teal-50); color: var(--teal-700); border: 1px solid var(--border-teal); }
+    .status-late { background: var(--blue-bg); color: var(--blue-text); border: 1px solid var(--blue-border); }
+    .status-closed { background: var(--surface-muted); color: var(--text-muted); border: 1px solid var(--border); }
+    .status-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+    .pharmacy-meta { margin-top: 10px; display: flex; flex-direction: column; gap: 5px; font-size: 12.8px; color: var(--text-secondary); }
+    .meta-row { display: flex; align-items: center; gap: 6px; }
+    .meta-row svg { flex-shrink: 0; color: var(--teal-600); }
+    .dist-badge { margin-left: auto; font-size: 11.5px; font-weight: 800; color: var(--teal-700); background: var(--teal-50); padding: 2px 8px; border-radius: var(--radius-pill); white-space: nowrap; }
+
+    .tag-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 9px; }
+    .mini-tag { font-size: 11px; font-weight: 600; color: var(--text-secondary); background: var(--surface-muted); padding: 3px 8px; border-radius: 7px; }
+
+    .card-actions { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-top: 12px; padding-top: 11px; border-top: 1px dashed var(--border); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+      padding: 8.5px 10px; border-radius: var(--radius-sm);
+      font-size: 12.5px; font-weight: 700; transition: all 0.16s ease;
+      text-align: center;
+    }
+    .btn-primary { background: var(--teal-600); color: #fff; }
+    .btn-primary:hover { background: var(--teal-700); }
+    .btn-soft { background: var(--teal-50); color: var(--teal-700); border: 1px solid var(--border-teal); }
+    .btn-outline { background: var(--surface); color: var(--text-secondary); border: 1px solid var(--border); }
+    .btn-added { background: var(--green-bg); color: var(--green-text); border: 1px solid var(--green-border); }
+    .btn-naver { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+    .btn-kakao { background: #fef9c3; color: #713f12; border: 1px solid #fde047; }
+
+    .med-cat { display: inline-block; font-size: 11px; font-weight: 700; color: var(--teal-700); background: var(--teal-50); border: 1px solid var(--border-teal); padding: 2px 8px; border-radius: var(--radius-pill); margin-bottom: 5px; }
+    .med-name { font-size: 15.5px; font-weight: 800; color: var(--text-primary); }
+    .med-maker { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+    .med-ingredients { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 5px; }
+    .ing-pill { font-size: 11px; font-weight: 700; color: #0f766e; background: #e6f7f5; padding: 3px 8px; border-radius: 6px; }
+
+    .eyak-grid { margin-top: 11px; display: flex; flex-direction: column; gap: 7px; }
+    .eyak-item { background: var(--surface-soft); border-radius: var(--radius-sm); padding: 9px 11px; border: 1px solid #e6f2f0; }
+    .eyak-item.warn { background: var(--amber-bg); border-color: var(--amber-border); }
+    .eyak-item.danger { background: var(--rose-bg); border-color: var(--rose-border); }
+    .eyak-label { font-size: 11.5px; font-weight: 800; color: var(--teal-900); margin-bottom: 3px; }
+    .eyak-item.warn .eyak-label { color: var(--amber-text); }
+    .eyak-item.danger .eyak-label { color: var(--rose-text); }
+    .eyak-text { font-size: 12.6px; color: var(--text-secondary); line-height: 1.5; }
+    .med-footer { margin-top: 12px; display: flex; gap: 8px; }
+    .med-footer .btn { flex: 1; }
+
+    .summary-card { background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%); color: #fff; border-radius: var(--radius-lg); padding: 16px; box-shadow: 0 8px 24px rgba(13, 148, 136, 0.24); }
+    .summary-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .stat-box { background: rgba(255,255,255,0.14); border-radius: var(--radius-sm); padding: 9px 8px; text-align: center; }
+    .stat-val { font-size: 20px; font-weight: 800; line-height: 1.2; }
+    .stat-lbl { font-size: 11px; opacity: 0.9; margin-top: 2px; }
+    .progress-head { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; margin-bottom: 5px; }
+    .progress-bar { height: 8px; background: rgba(255,255,255,0.25); border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; background: #99f6e4; border-radius: 999px; transition: width 0.3s ease; }
+
+    .alert-stack { display: flex; flex-direction: column; gap: 8px; }
+    .alert-box { border-radius: var(--radius-md); padding: 12px 13px; display: flex; gap: 10px; align-items: flex-start; border: 1px solid; }
+    .alert-danger { background: var(--rose-bg); border-color: var(--rose-border); color: var(--rose-text); }
+    .alert-warn { background: var(--amber-bg); border-color: var(--amber-border); color: var(--amber-text); }
+    .alert-safe { background: var(--green-bg); border-color: var(--green-border); color: var(--green-text); }
+    .alert-title { font-size: 13px; font-weight: 800; margin-bottom: 2px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .alert-badge { font-size: 10.5px; font-weight: 800; padding: 2px 6px; border-radius: 5px; background: rgba(255,255,255,0.72); }
+    .alert-desc { font-size: 12.2px; line-height: 1.45; color: var(--text-secondary); }
+
+    .pillbox-item { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 12px 13px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .pillbox-name { font-size: 14.5px; font-weight: 800; }
+    .pillbox-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+    .icon-del-btn { width: 34px; height: 34px; border-radius: 10px; background: var(--rose-bg); color: var(--rose-text); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+    .slot-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 12px 13px; margin-bottom: 9px; }
+    .slot-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+    .slot-title { font-size: 13.5px; font-weight: 800; color: var(--teal-900); }
+    .slot-count { font-size: 11.5px; color: var(--text-muted); font-weight: 700; }
+    .check-row { display: flex; align-items: center; gap: 10px; padding: 8px 6px; border-radius: 9px; }
+    .check-row + .check-row { border-top: 1px solid #f1f5f9; }
+    .check-box { width: 22px; height: 22px; border-radius: 7px; border: 2px solid #cbd5e1; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; background: #fff; color: transparent; }
+    .check-row.checked .check-box { background: var(--teal-600); border-color: var(--teal-600); color: #fff; }
+    .check-text { flex: 1; min-width: 0; }
+    .check-title { font-size: 13.5px; font-weight: 700; }
+    .check-row.checked .check-title { text-decoration: line-through; color: #94a3b8; }
+    .check-note { font-size: 11.5px; color: var(--text-muted); }
+
+    .add-custom-form { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 12px; display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+    .form-row { display: flex; gap: 7px; }
+    .form-input, .form-select { border: 1.5px solid var(--border); border-radius: var(--radius-sm); padding: 9px 10px; font-size: 13.5px; background: #fff; outline: none; }
+    .form-input { flex: 1; min-width: 0; }
+
+    .api-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 14px; margin-bottom: 11px; }
+    .api-badge-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+    .api-tag { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: var(--radius-pill); background: var(--teal-50); color: var(--teal-700); border: 1px solid var(--border-teal); }
+    .api-tag.format { background: #f1f5f9; color: #334155; border-color: #cbd5e1; }
+    .api-title { font-size: 14.5px; font-weight: 800; }
+    .api-org { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+    .api-desc { font-size: 12.6px; color: var(--text-secondary); margin-top: 8px; line-height: 1.5; }
+    .api-url { margin-top: 8px; background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 11px; color: #0f766e; word-break: break-all; }
+
+    .flow-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 14px; }
+    .flow-step { display: flex; align-items: center; gap: 11px; padding: 9px 10px; background: var(--surface-soft); border: 1px solid #e2efed; border-radius: 12px; }
+    .flow-num { width: 26px; height: 26px; border-radius: 50%; background: var(--teal-600); color: #fff; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .flow-title { font-size: 13px; font-weight: 800; }
+    .flow-sub { font-size: 11.8px; color: var(--text-secondary); }
+    .flow-arrow { text-align: center; color: var(--teal-600); font-size: 14px; font-weight: 800; margin: 4px 0; }
+
+    .empty-state { background: var(--surface); border: 1px dashed #cbd5e1; border-radius: var(--radius-lg); padding: 26px 16px; text-align: center; color: var(--text-muted); font-size: 13.2px; }
+    .empty-state strong { display: block; color: var(--text-primary); font-size: 14.2px; margin-bottom: 5px; }
+
+    .quick-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 100%; max-width: 460px; height: var(--nav-height);
+      background: rgba(255, 255, 255, 0.98); backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      z-index: 40; padding-bottom: env(safe-area-inset-bottom, 0);
+    }
+    @media (min-width: 560px) {
+      .bottom-nav { position: sticky; bottom: 0; left: auto; transform: none; border-radius: 0 0 28px 28px; }
+    }
+    .nav-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: #64748b; font-size: 11px; font-weight: 700; position: relative; }
+    .nav-btn.active { color: var(--teal-700); }
+    .nav-btn.active::before { content: ''; position: absolute; top: 0; width: 34px; height: 3px; border-radius: 0 0 4px 4px; background: var(--teal-600); }
+    .nav-badge {
+      position: absolute; top: 9px; right: calc(50% - 21px); min-width: 17px; height: 17px;
+      padding: 0 4px; border-radius: 999px; background: var(--rose-text); color: #fff;
+      font-size: 10px; font-weight: 800; display: none; align-items: center; justify-content: center; border: 1.5px solid #fff;
+    }
+    .nav-badge.visible { display: inline-flex; }
+
+    .toast {
+      position: fixed; left: 50%; bottom: calc(var(--nav-height) + 18px);
+      transform: translateX(-50%) translateY(16px);
+      background: rgba(15, 23, 42, 0.94); color: #fff;
+      padding: 10px 16px; border-radius: 999px;
+      font-size: 12.8px; font-weight: 600; max-width: 90%; width: max-content;
+      text-align: center; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.25);
+      opacity: 0; pointer-events: none; transition: all 0.22s ease; z-index: 60;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45); backdrop-filter: blur(2px); display: none; align-items: flex-end; justify-content: center; z-index: 70; }
+    .modal-backdrop.open { display: flex; }
+    .modal-sheet { width: 100%; max-width: 460px; background: #fff; border-radius: 24px 24px 0 0; padding: 16px 18px 24px; max-height: 84vh; overflow-y: auto; animation: slideUp 0.22s ease; }
+    @keyframes slideUp { from { transform: translateY(32px); opacity: 0.7; } to { transform: translateY(0); opacity: 1; } }
+    .sheet-handle { width: 40px; height: 4px; background: #cbd5e1; border-radius: 999px; margin: 0 auto 14px; }
+    .sheet-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
+    .sheet-close { width: 32px; height: 32px; border-radius: 50%; background: var(--surface-muted); color: var(--text-secondary); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 18px; }
+    .hours-table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 13px; }
+    .hours-table td { padding: 6.5px 6px; border-bottom: 1px solid #f1f5f9; }
+    .hours-table td:first-child { font-weight: 700; color: var(--text-secondary); width: 72px; }
+    .hours-table tr.today td { color: var(--teal-700); font-weight: 800; background: var(--teal-50); }
+    .map-links { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <div class="app-wrapper">
+    <div class="app-shell">
+      <header class="app-header">
+        <div class="header-top">
+          <div class="brand">
+            <div class="brand-icon" aria-hidden="true">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2v20M2 12h20"/>
+                <rect x="4" y="4" width="16" height="16" rx="4" stroke-width="2" opacity="0.45"/>
+              </svg>
+            </div>
+            <div class="brand-text">
+              <div class="brand-title">우리동네 복약·야간약국 안심 가이드</div>
+              <div class="brand-subtitle">공공데이터포털 연동 PWA</div>
+            </div>
+          </div>
+          <div class="source-badge" id="globalSourceBadge">
+            <span class="source-dot"></span>
+            <span id="globalSourceText">확인 중</span>
+          </div>
+        </div>
+        <div class="notice-banner" role="note">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+          </svg>
+          <span>참고용 정보이며, 실제 복용 전 의사·약사와 상담하세요. 영업시간·재고는 방문 전 전화 확인이 필요합니다.</span>
+        </div>
+      </header>
+
+      <main class="app-main">
+        <!-- Tab 1: 약국 찾기 -->
+        <section id="tab-pharmacy" class="tab-panel active" aria-label="약국 찾기">
+          <div class="search-row">
+            <select id="sidoSelect" class="sido-select" aria-label="시도 선택">
+              <option value="세종특별자치시">세종시</option>
+              <option value="서울특별시">서울시</option>
+              <option value="대전광역시">대전시</option>
+              <option value="경기도">경기도</option>
+              <option value="부산광역시">부산시</option>
+              <option value="인천광역시">인천시</option>
+              <option value="충청남도">충남</option>
+              <option value="충청북도">충북</option>
+            </select>
+            <div class="search-box">
+              <svg class="search-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+              <input type="text" id="pharmacySearch" class="search-input" placeholder="도담동·보람동·약국명 검색" />
+              <button type="button" id="pharmacyClear" class="clear-btn" aria-label="검색어 지우기">×</button>
+            </div>
+          </div>
+
+          <div class="api-inline-msg" id="pharmacyStatusMsg"></div>
+
+          <div class="chips-row" id="pharmacyFilters">
+            <button type="button" class="chip active" data-filter="all">전체</button>
+            <button type="button" class="chip" data-filter="open">지금 영업중</button>
+            <button type="button" class="chip" data-filter="night">야간(~22시+)</button>
+            <button type="button" class="chip" data-filter="late">심야·공휴일</button>
+          </div>
+
+          <div class="control-bar">
+            <div class="control-label">
+              <span id="sortLabel">가까운 순 정렬</span>
+            </div>
+            <div class="control-actions">
+              <button type="button" class="gps-btn" id="gpsBtn">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg>
+                내 위치
+              </button>
+              <button type="button" class="toggle-btn" id="nearbyToggle" aria-pressed="true" title="정렬 토글">
+                <span class="toggle-switch on" id="nearbySwitch"></span>
+              </button>
+            </div>
+          </div>
+
+          <div class="section-head">
+            <h2 class="section-title" id="pharmacySectionTitle">주변 약국</h2>
+            <span class="section-count" id="pharmacyCount">0곳</span>
+          </div>
+
+          <div class="card-list" id="pharmacyList"></div>
+        </section>
+
+        <!-- Tab 2: 복약 검색 -->
+        <section id="tab-meds" class="tab-panel" aria-label="복약 검색">
+          <div class="search-row">
+            <div class="search-box">
+              <svg class="search-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+              <input type="text" id="medSearch" class="search-input" placeholder="약품명·증상 (타이레놀, 소화제 등)" />
+              <button type="button" id="medClear" class="clear-btn" aria-label="검색어 지우기">×</button>
+            </div>
+            <button type="button" id="medSearchBtn" class="btn btn-primary" style="padding:0 14px;border-radius:var(--radius-md);flex-shrink:0;">검색</button>
+          </div>
+
+          <div class="api-inline-msg" id="drugStatusMsg"></div>
+
+          <div class="quick-tags" id="symptomTags">
+            <button type="button" class="chip active" data-tag="전체">전체</button>
+            <button type="button" class="chip" data-tag="해열·진통">해열·진통</button>
+            <button type="button" class="chip" data-tag="감기·기침">감기·기침</button>
+            <button type="button" class="chip" data-tag="소화제">소화제</button>
+            <button type="button" class="chip" data-tag="알레르기">알레르기</button>
+            <button type="button" class="chip" data-tag="위장약">위장약</button>
+            <button type="button" class="chip" data-tag="근육통">근육통</button>
+          </div>
+
+          <div class="section-head">
+            <h2 class="section-title">e약은요 의약품 정보</h2>
+            <span class="section-count" id="medCount">0건</span>
+          </div>
+
+          <div class="card-list" id="medList"></div>
+        </section>
+
+        <!-- Tab 3: 복약 체크·주의 -->
+        <section id="tab-checker" class="tab-panel" aria-label="복약 체크 및 주의">
+          <div class="summary-card">
+            <div class="summary-stats">
+              <div class="stat-box"><div class="stat-val" id="statPillCount">0</div><div class="stat-lbl">내 복약함</div></div>
+              <div class="stat-box"><div class="stat-val" id="statWarnCount">0</div><div class="stat-lbl">주의 알림</div></div>
+              <div class="stat-box"><div class="stat-val" id="statCheckRate">0%</div><div class="stat-lbl">오늘 복약률</div></div>
+            </div>
+            <div class="progress-head">
+              <span>오늘의 복약 체크 진행률</span>
+              <span id="progressText">0 / 0 완료</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width: 0%"></div></div>
+          </div>
+
+          <div class="section-head">
+            <h2 class="section-title">중복 성분·DUR 병용 주의</h2>
+            <button type="button" class="btn btn-soft" style="padding:5px 9px;font-size:11.5px;" id="checkDurBtn">DUR 조회</button>
+          </div>
+          <div class="api-inline-msg" id="durStatusMsg" style="margin-bottom:8px;"></div>
+          <div class="alert-stack" id="alertList"></div>
+
+          <div class="section-head">
+            <h2 class="section-title">내 복약함 목록</h2>
+            <button type="button" class="btn btn-soft" style="padding:5px 10px;font-size:12px;" id="goMedSearchBtn">+ 약품 추가</button>
+          </div>
+          <div class="card-list" id="pillboxList"></div>
+
+          <div class="section-head">
+            <h2 class="section-title">오늘의 복약 시간대 체크리스트</h2>
+            <button type="button" class="btn btn-outline" style="padding:5px 10px;font-size:12px;" id="resetChecklistBtn">체크 초기화</button>
+          </div>
+          <div id="checklistContainer"></div>
+
+          <form class="add-custom-form" id="customTaskForm">
+            <div style="font-size:13px;font-weight:800;color:var(--teal-900);">직접 복약 항목 추가</div>
+            <div class="form-row">
+              <select id="customSlot" class="form-select" aria-label="복용 시간대">
+                <option value="morning">아침</option>
+                <option value="lunch">점심</option>
+                <option value="evening">저녁</option>
+                <option value="bedtime">취침 전</option>
+              </select>
+              <input type="text" id="customTaskInput" class="form-input" placeholder="예: 비타민D 1정, 유산균" maxlength="40" />
+              <button type="submit" class="btn btn-primary" style="padding:9px 13px;white-space:nowrap;">추가</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Tab 4: 연동 가이드 -->
+        <section id="tab-guide" class="tab-panel" aria-label="공공 API 연동 가이드">
+          <div class="section-head" style="margin-top:2px;">
+            <h2 class="section-title">Vercel 배포 연동 엔드포인트</h2>
+            <span class="section-count">Serverless</span>
+          </div>
+
+          <div class="api-card">
+            <div class="api-badge-row"><span class="api-tag">약국 찾기</span><span class="api-tag format">s-maxage=300</span></div>
+            <div class="api-title">/api/pharmacies</div>
+            <div class="api-org">국립중앙의료원_전국 약국 정보 조회 서비스 (XML/JSON 자동 파싱)</div>
+            <div class="api-url">B552657/ErmctInsttInfoInqireService/getParmacyListInfoInqire</div>
+          </div>
+
+          <div class="api-card">
+            <div class="api-badge-row"><span class="api-tag">복약 검색</span><span class="api-tag format">s-maxage=86400</span></div>
+            <div class="api-title">/api/drugs</div>
+            <div class="api-org">식품의약품안전처_의약품개요정보(e약은요)</div>
+            <div class="api-url">1471000/DrbEasyDrugInfoService/getDrbEasyDrugList</div>
+          </div>
+
+          <div class="api-card">
+            <div class="api-badge-row"><span class="api-tag">병용금기(선택)</span><span class="api-tag format">s-maxage=86400</span></div>
+            <div class="api-title">/api/dur</div>
+            <div class="api-org">식품의약품안전처_DUR 품목정보 (실패 시 내장 경고 규칙 fallback)</div>
+            <div class="api-url">1471000/DURPrdlstInfoService03/getUsjntTabooInfoList03</div>
+          </div>
+
+          <div class="section-head"><h2 class="section-title">배포 구조 및 환경변수</h2></div>
+          <div class="flow-card">
+            <div class="flow-step"><div class="flow-num">1</div><div><div class="flow-title">PWA 프론트엔드 (public/)</div><div class="flow-sub">GPS 거리 계산, 네이버·카카오맵 링크, localStorage</div></div></div>
+            <div class="flow-arrow">↓</div>
+            <div class="flow-step"><div class="flow-num">2</div><div><div class="flow-title">Vercel Serverless (api/)</div><div class="flow-sub">DATA_GO_KR_SERVICE_KEY 환경변수로 키 은닉·정규화</div></div></div>
+            <div class="flow-arrow">↓</div>
+            <div class="flow-step"><div class="flow-num">3</div><div><div class="flow-title">공공데이터포털 (data.go.kr)</div><div class="flow-sub">미설정·오류 시 안내 배지와 함께 데모 데이터로 fallback</div></div></div>
+          </div>
+        </section>
+      </main>
+
+      <nav class="bottom-nav" aria-label="하단 내비게이션">
+        <button type="button" class="nav-btn active" data-tab="pharmacy">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>약국 찾기</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="meds">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg>
+          <span>복약 검색</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="checker">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span class="nav-badge" id="checkerNavBadge">0</span>
+          <span>복약 체크·주의</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="guide">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span>연동 가이드</span>
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Pharmacy Detail Modal -->
+  <div class="modal-backdrop" id="pharmacyModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <div>
+          <div id="modalBadge" style="margin-bottom:6px;"></div>
+          <h3 id="modalTitle" style="font-size:18px;font-weight:800;">약국명</h3>
+          <div id="modalAddr" style="font-size:13px;color:var(--text-secondary);margin-top:3px;"></div>
+        </div>
+        <button type="button" class="sheet-close" id="modalCloseBtn" aria-label="닫기">×</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // =========================================================================
+    // 내장 데모 데이터 (API 실패 / 환경변수 미설정 시 자연스러운 fallback)
+    // =========================================================================
+    const DEMO_PHARMACIES = [
+      {
+        id: 'd1', name: '도담 달빛온누리약국 (예시)', dong: '도담동',
+        address: '세종특별자치시 보듬3로 95 (도담동, 1층)', lat: 36.5171, lng: 127.2612,
+        distanceKm: 0.35, phone: '044-000-1001', status: 'open', statusText: '영업중',
+        todayHours: '오늘 09:00 ~ 23:00', isOpenNow: true, isNight: true, isLateHoliday: true,
+        tags: ['야간 상비약', '소아과 처방', '공휴일 운영'],
+        note: '데모 예시 데이터입니다. 방문 전 전화로 영업 여부를 확인하세요.',
+        weekly: [['월~금', '09:00 ~ 23:00'], ['토요일', '09:00 ~ 22:00'], ['일·공휴일', '10:00 ~ 22:00']],
+      },
+      {
+        id: 'd2', name: '나성 안심심야약국 (예시)', dong: '나성동',
+        address: '세종특별자치시 나성북1로 51 (나성동, 상가 102호)', lat: 36.4892, lng: 127.2607,
+        distanceKm: 0.82, phone: '044-000-1002', status: 'late', statusText: '심야·휴일',
+        todayHours: '오늘 13:00 ~ 01:00', isOpenNow: true, isNight: true, isLateHoliday: true,
+        tags: ['심야 01시까지', '해열·소화 상비약', '응급 처치용품'],
+        note: '심야 시간대에는 일반의약품 구매 중심으로 운영될 수 있습니다.',
+        weekly: [['월~금', '13:00 ~ 01:00'], ['토요일', '14:00 ~ 01:00'], ['일·공휴일', '14:00 ~ 24:00']],
+      },
+      {
+        id: 'd3', name: '보람 튼튼약국 (예시)', dong: '보람동',
+        address: '세종특별자치시 시청대로 171 (보람동, 1층)', lat: 36.4796, lng: 127.2891,
+        distanceKm: 1.4, phone: '044-000-1003', status: 'night', statusText: '야간운영',
+        todayHours: '오늘 09:00 ~ 22:00', isOpenNow: true, isNight: true, isLateHoliday: false,
+        tags: ['야간(~22시)', '만성질환 조제', '복약 상담'],
+        note: '평일 저녁 22시까지 운영 예시입니다.',
+        weekly: [['월~금', '09:00 ~ 22:00'], ['토요일', '09:00 ~ 18:00'], ['일·공휴일', '휴무']],
+      },
+      {
+        id: 'd4', name: '새롬 바른약국 (예시)', dong: '새롬동',
+        address: '세종특별자치시 새롬중앙로 34 (새롬동, 105호)', lat: 36.4851, lng: 127.2498,
+        distanceKm: 1.15, phone: '044-000-1004', status: 'open', statusText: '영업중',
+        todayHours: '오늘 09:00 ~ 20:00', isOpenNow: true, isNight: false, isLateHoliday: false,
+        tags: ['소아 해열제', '이비인후과 처방', '주차 가능'],
+        note: '어린이 시럽형 상비약 상담 가능 예시입니다.',
+        weekly: [['월~금', '09:00 ~ 20:00'], ['토요일', '09:00 ~ 16:00'], ['일·공휴일', '휴무']],
+      },
+      {
+        id: 'd5', name: '어진 중앙메디칼약국 (예시)', dong: '어진동',
+        address: '세종특별자치시 도움3로 105 (어진동, 1층)', lat: 36.5042, lng: 127.2621,
+        distanceKm: 0.65, phone: '044-000-1005', status: 'open', statusText: '영업중',
+        todayHours: '오늘 08:30 ~ 21:00', isOpenNow: true, isNight: false, isLateHoliday: true,
+        tags: ['공휴일 당번', '직장인 상비약'],
+        note: '공휴일 당번 운영 여부는 전화 확인이 필요합니다.',
+        weekly: [['월~금', '08:30 ~ 21:00'], ['토요일', '09:00 ~ 17:00'], ['일·공휴일', '10:00 ~ 18:00']],
+      },
+      {
+        id: 'd6', name: '한솔 첫마을온누리약국 (예시)', dong: '한솔동',
+        address: '세종특별자치시 노을3로 19 (한솔동, 1층)', lat: 36.4793, lng: 127.2535,
+        distanceKm: 1.9, phone: '044-000-1007', status: 'closed', statusText: '영업종료',
+        todayHours: '오늘 09:00 ~ 18:30 (마감)', isOpenNow: false, isNight: false, isLateHoliday: false,
+        tags: ['내과 처방', '한방 제제'],
+        note: '금일 영업이 마감되었습니다.',
+        weekly: [['월~금', '09:00 ~ 18:30'], ['토요일', '09:00 ~ 13:00'], ['일·공휴일', '휴무']],
+      },
+    ];
+
+    const DEMO_MEDICINES = [
+      {
+        id: 'm1', name: '타이레놀정 500mg', maker: '일반의약품 · 해열·진통제 (데모)',
+        categories: ['해열·진통'], keywords: ['타이레놀', '아세트아미노펜', '두통', '해열'],
+        ingredients: ['아세트아미노펜'], flags: ['alcohol'], defaultSlot: 'morning',
+        efficacy: '감기로 인한 발열 및 동통(통증), 두통, 신경통, 근육통, 월경통, 치통 등 완화',
+        dosage: '성인 1회 1~2정씩 4~6시간마다 필요 시 복용 (1일 최대 4,000mg / 8정 초과 금지)',
+        precaution: '정기적인 음주 시 간손상 위험이 커지므로 의사·약사와 상의하세요.',
+        interaction: '아세트아미노펜을 포함한 종합감기약·진통제와 중복 복용하지 마세요.',
+        storage: '실온(1~30℃) 밀폐용기 보관, 어린이 손이 닿지 않는 곳에 두세요.',
+      },
+      {
+        id: 'm2', name: '판콜에이 내복액', maker: '일반의약품 · 종합감기약 (데모)',
+        categories: ['감기·기침', '해열·진통'], keywords: ['판콜', '감기', '콧물', '기침', '아세트아미노펜'],
+        ingredients: ['아세트아미노펜', '클로르페니라민', '카페인'], flags: ['alcohol', 'drowsy', 'caffeine'], defaultSlot: 'evening',
+        efficacy: '감기의 제증상(콧물, 코막힘, 재채기, 인후통, 기침, 발열, 두통, 근육통) 완화',
+        dosage: '성인 1회 1병(30mL), 1일 3회 식후 30분 복용',
+        precaution: '졸음이 올 수 있으므로 운전·기계 조작 시 주의하고 음주를 피하세요.',
+        interaction: '아세트아미노펜 함유 진통제, 항히스타민제와 중복 복용 주의',
+        storage: '직사광선을 피하고 서늘한 곳에 실온 보관하세요.',
+      },
+      {
+        id: 'm3', name: '베아제정', maker: '일반의약품 · 복합 소화제 (데모)',
+        categories: ['소화제'], keywords: ['베아제', '소화제', '체기', '과식', '더부룩'],
+        ingredients: ['소화효소제', '시메티콘'], flags: [], defaultSlot: 'lunch',
+        efficacy: '소화불량, 식욕감퇴, 과식, 식체, 소화촉진, 위부팽만감 완화',
+        dosage: '성인 1회 1정, 1일 3회 식후 물과 함께 복용',
+        precaution: '2주 정도 복용해도 증상이 개선되지 않으면 전문가와 상담하세요.',
+        interaction: '동일 효능 소화효소제 중복 복용을 피하세요.',
+        storage: '기밀용기, 실온(1~30℃) 보관',
+      },
+      {
+        id: 'm4', name: '지르텍정', maker: '일반의약품 · 항히스타민제 (데모)',
+        categories: ['알레르기'], keywords: ['지르텍', '알레르기', '비염', '두드러기', '세티리진'],
+        ingredients: ['세티리진'], flags: ['alcohol', 'drowsy'], defaultSlot: 'bedtime',
+        efficacy: '알레르기성 비염, 결막염, 만성 두드러기, 가려움 완화',
+        dosage: '성인 및 6세 이상 소아 1일 1회 1정(10mg) 취침 전 복용',
+        precaution: '졸음·집중력 저하에 주의하세요.',
+        interaction: '음주 및 진정제·감기약과 병용 시 졸음이 강해질 수 있습니다.',
+        storage: '실온(1~30℃), 기밀용기 보관',
+      },
+      {
+        id: 'm5', name: '애드빌 리퀴겔', maker: '일반의약품 · 소염진통제 (데모)',
+        categories: ['해열·진통', '근육통'], keywords: ['애드빌', '이부프로펜', '소염', '근육통', '생리통'],
+        ingredients: ['이부프로펜(NSAIDs)'], flags: ['alcohol', 'stomach'], defaultSlot: 'lunch',
+        efficacy: '감기로 인한 발열 및 통증, 두통, 치통, 근육통, 요통, 생리통 완화',
+        dosage: '성인 1회 1~2캡슐, 4~6시간 간격 식후 복용 (1일 최대 3,200mg)',
+        precaution: '위장 출혈·속쓰림 위험이 있으므로 공복 복용과 음주를 피하세요.',
+        interaction: '다른 NSAIDs 소염진통제와 중복 복용 금지',
+        storage: '기밀용기, 실온(1~30℃) 보관',
+      },
+      {
+        id: 'm6', name: '개비스콘 더블액션', maker: '일반의약품 · 위식도역류·제산제 (데모)',
+        categories: ['위장약', '소화제'], keywords: ['개비스콘', '속쓰림', '역류', '위장약'],
+        ingredients: ['알긴산나트륨', '탄산칼슘'], flags: [], defaultSlot: 'bedtime',
+        efficacy: '산역류, 속쓰림, 위부 불쾌감, 위산과다로 인한 소화불량 완화',
+        dosage: '성인 및 12세 이상 식후 및 취침 전 10~20mL 복용 (1일 최대 4회)',
+        precaution: '다른 의약품과 최소 2시간 간격을 두고 복용하세요.',
+        interaction: '항생제·철분제·갑상선호르몬제와 복용 간격 분리 필요',
+        storage: '실온(1~30℃) 보관 (냉장 보관 금지)',
+      },
+    ];
+
+    const SLOTS = [
+      { id: 'morning', label: '아침', time: '식후 30분 권장' },
+      { id: 'lunch', label: '점심', time: '식후 30분 권장' },
+      { id: 'evening', label: '저녁', time: '식후 30분 권장' },
+      { id: 'bedtime', label: '취침 전', time: '자기 전 복용' },
+    ];
+
+    // =========================================================================
+    // 상태 관리
+    // =========================================================================
+    const STORAGE_KEY = 'sejong_med_guide_pwa_v2';
+    function loadState() {
+      const defaults = {
+        pillbox: ['m1', 'm2'],
+        checked: {},
+        customTasks: [{ id: 'c_demo_1', slot: 'morning', title: '미온수 한 잔과 함께 복용 체크', note: '기본 안내' }],
+      };
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaults;
+        const p = JSON.parse(raw);
+        return {
+          pillbox: Array.isArray(p.pillbox) ? p.pillbox : defaults.pillbox,
+          checked: p.checked && typeof p.checked === 'object' ? p.checked : {},
+          customTasks: Array.isArray(p.customTasks) ? p.customTasks : defaults.customTasks,
+        };
+      } catch {
+        return defaults;
+      }
+    }
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+    }
+
+    const state = loadState();
+    let pharmacies = [...DEMO_PHARMACIES];
+    let medicines = [...DEMO_MEDICINES];
+    let pharmacySource = 'loading'; // 'live' | 'fallback' | 'loading'
+    let drugSource = 'loading';
+    let userLocation = null; // { lat, lng }
+    let pharmacyFilter = 'all';
+    let pharmacyQuery = '';
+    let sortByNearby = true;
+    let medQuery = '';
+    let medTag = '전체';
+    let durAlerts = [];
+    let toastTimer = null;
+
+    // =========================================================================
+    // 유틸리티
+    // =========================================================================
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function haversineKm(lat1, lng1, lat2, lng2) {
+      const toRad = (deg) => (deg * Math.PI) / 180;
+      const R = 6371;
+      const dLat = toRad(lat2 - lat1);
+      const dLng = toRad(lng2 - lng1);
+      const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) ** 2;
+      return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)) * 100) / 100;
+    }
+
+    function naverMapUrl(p) {
+      return `https://map.naver.com/p/search/${encodeURIComponent(`${p.name} ${p.address || ''}`.trim())}`;
+    }
+
+    function kakaoMapUrl(p) {
+      if (p.lat && p.lng && !Number.isNaN(Number(p.lat)) && !Number.isNaN(Number(p.lng))) {
+        return `https://map.kakao.com/link/to/${encodeURIComponent(p.name)},${p.lat},${p.lng}`;
+      }
+      return `https://map.kakao.com/link/search/${encodeURIComponent(p.name)}`;
+    }
+
+    function updateGlobalBadge() {
+      const badge = document.getElementById('globalSourceBadge');
+      const text = document.getElementById('globalSourceText');
+      if (pharmacySource === 'live' || drugSource === 'live') {
+        badge.className = 'source-badge live';
+        text.textContent = '실시간 API';
+      } else {
+        badge.className = 'source-badge demo';
+        text.textContent = '데모 모드';
+      }
+    }
+
+    function setInlineMsg(id, msg, isLive = false) {
+      const el = document.getElementById(id);
+      if (!msg) { el.className = 'api-inline-msg'; el.textContent = ''; return; }
+      el.className = `api-inline-msg show ${isLive ? 'live' : ''}`;
+      el.textContent = msg;
+    }
+
+    function statusBadgeHtml(p) {
+      const map = { open: 'status-open', night: 'status-night', late: 'status-late', closed: 'status-closed' };
+      return `<span class="status-badge ${map[p.status] || 'status-open'}"><span class="status-dot"></span>${escapeHtml(p.statusText)}</span>`;
+    }
+
+    function recomputeDistances() {
+      if (!userLocation) return;
+      pharmacies = pharmacies.map((p) => {
+        if (p.lat && p.lng) {
+          return { ...p, distanceKm: haversineKm(userLocation.lat, userLocation.lng, Number(p.lat), Number(p.lng)) };
+        }
+        return p;
+      });
+    }
+
+    // =========================================================================
+    // API 연동 (/api/pharmacies, /api/drugs, /api/dur) + 우아한 Fallback
+    // =========================================================================
+    async function fetchPharmacies() {
+      const sido = document.getElementById('sidoSelect').value;
+      document.getElementById('pharmacySectionTitle').textContent = `${sido.replace('특별자치시','').replace('특별시','').replace('광역시','')} 약국`;
+      setInlineMsg('pharmacyStatusMsg', '공공데이터포털 약국 정보를 불러오는 중...', true);
+
+      try {
+        const qs = new URLSearchParams({ sido, numOfRows: '60' });
+        if (userLocation) {
+          qs.set('lat', String(userLocation.lat));
+          qs.set('lng', String(userLocation.lng));
+        }
+        const res = await fetch(`/api/pharmacies?${qs.toString()}`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        if (data.ok && Array.isArray(data.items) && data.items.length > 0) {
+          pharmacies = data.items;
+          pharmacySource = 'live';
+          recomputeDistances();
+          setInlineMsg('pharmacyStatusMsg', `실시간 공공 API 연동 완료 (${data.items.length}곳)`, true);
+        } else {
+          throw new Error(data.message || 'API 미설정');
+        }
+      } catch (err) {
+        pharmacies = [...DEMO_PHARMACIES];
+        pharmacySource = 'fallback';
+        recomputeDistances();
+        setInlineMsg('pharmacyStatusMsg', `데모 데이터 Fallback 중 · ${err?.message || 'API 환경변수 미설정 또는 연결 대기'}`);
+      }
+      updateGlobalBadge();
+      renderPharmacies();
+    }
+
+    async function fetchDrugs(query = '') {
+      const trimmed = query.trim();
+      setInlineMsg('drugStatusMsg', '식약처 e약은요 의약품 정보를 조회하는 중...', true);
+      try {
+        const qs = new URLSearchParams({ numOfRows: '20' });
+        if (trimmed) qs.set('q', trimmed);
+        const res = await fetch(`/api/drugs?${qs.toString()}`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        if (data.ok && Array.isArray(data.items) && data.items.length > 0) {
+          // 복약함에 이미 담긴 약 정보 보존을 위해 병합
+          const existingMap = new Map(medicines.map((m) => [m.id, m]));
+          data.items.forEach((it) => existingMap.set(it.id, it));
+          medicines = Array.from(existingMap.values());
+          drugSource = 'live';
+          setInlineMsg('drugStatusMsg', `식약처 e약은요 실시간 검색 결과 (${data.items.length}건)`, true);
+          renderMeds(data.items);
+          updateGlobalBadge();
+          return;
+        }
+        throw new Error(data.message || '조회 결과 없음 또는 API 미설정');
+      } catch (err) {
+        drugSource = 'fallback';
+        setInlineMsg('drugStatusMsg', `데모 데이터 Fallback 중 · ${err?.message || 'API 환경변수 미설정'}`);
+        renderMeds();
+        updateGlobalBadge();
+      }
+    }
+
+    async function checkDurApi() {
+      const selected = state.pillbox.map((id) => medicines.find((m) => m.id === id) || DEMO_MEDICINES.find((m) => m.id === id)).filter(Boolean);
+      if (!selected.length) {
+        showToast('먼저 복약 검색에서 약을 담아 주세요.');
+        return;
+      }
+      setInlineMsg('durStatusMsg', '식약처 DUR 병용금기 API 조회 중...', true);
+      try {
+        const q = selected[0].name.split(/\s|\(/)[0];
+        const res = await fetch(`/api/dur?q=${encodeURIComponent(q)}&type=usjnt`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        if (data.ok && Array.isArray(data.items)) {
+          durAlerts = data.items.slice(0, 3).map((d) => ({
+            level: 'danger',
+            badge: 'DUR 실시간',
+            title: `${d.itemName} ↔ ${d.mixtureItemName || '병용 주의 성분'}`,
+            desc: d.prohibitContent || `${d.ingrName} 및 ${d.mixtureIngrName} 병용금기 정보를 확인하세요.`,
+          }));
+          setInlineMsg('durStatusMsg', data.items.length ? `DUR API 조회 완료 (${data.items.length}건)` : 'DUR API 조회 완료: 병용금기 항목 없음', true);
+          renderChecker();
+          return;
+        }
+        throw new Error(data.message || 'DUR API 미설정');
+      } catch (err) {
+        durAlerts = [];
+        setInlineMsg('durStatusMsg', `DUR 선택 연동 Fallback · 내장 성분 중복 경고 규칙을 사용합니다.`);
+        renderChecker();
+      }
+    }
+
+    // =========================================================================
+    // 탭 전환
+    // =========================================================================
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-panel').forEach((p) => p.classList.toggle('active', p.id === `tab-${tabId}`));
+      document.querySelectorAll('.nav-btn').forEach((b) => b.classList.toggle('active', b.dataset.tab === tabId));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    document.querySelectorAll('.nav-btn').forEach((btn) => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+
+    // =========================================================================
+    // 약국 렌더링 & GPS
+    // =========================================================================
+    function renderPharmacies() {
+      const q = pharmacyQuery.trim().toLowerCase();
+      let list = pharmacies.filter((p) => {
+        if (pharmacyFilter === 'open' && !p.isOpenNow) return false;
+        if (pharmacyFilter === 'night' && !p.isNight) return false;
+        if (pharmacyFilter === 'late' && !p.isLateHoliday) return false;
+        if (q) {
+          const hay = [p.name, p.dong, p.address, ...(p.tags || [])].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (sortByNearby) {
+        list = [...list].sort((a, b) => (a.distanceKm ?? 9999) - (b.distanceKm ?? 9999));
+      } else {
+        const rank = { late: 0, night: 1, open: 2, closed: 3 };
+        list = [...list].sort((a, b) => (rank[a.status] - rank[b.status]) || a.name.localeCompare(b.name, 'ko'));
+      }
+
+      document.getElementById('pharmacyCount').textContent = `${list.length}곳`;
+      const container = document.getElementById('pharmacyList');
+      if (!list.length) {
+        container.innerHTML = `<div class="empty-state"><strong>조건에 맞는 약국이 없습니다</strong>검색어를 지우거나 다른 필터 칩을 선택해 보세요.</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map((p) => `
+        <article class="card">
+          <div class="pharmacy-top">
+            <div class="pharmacy-name-wrap">
+              <div class="pharmacy-name">${escapeHtml(p.name)}</div>
+              <div class="pharmacy-dong">${escapeHtml(p.dong)}</div>
+            </div>
+            ${statusBadgeHtml(p)}
+          </div>
+          <div class="pharmacy-meta">
+            <div class="meta-row">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span>${escapeHtml(p.todayHours)}</span>
+              ${p.distanceKm !== null && p.distanceKm !== undefined ? `<span class="dist-badge">${Number(p.distanceKm).toFixed(1)}km</span>` : ''}
+            </div>
+            <div class="meta-row">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>${escapeHtml(p.address)}</span>
+            </div>
+          </div>
+          <div class="tag-row">${(p.tags || []).map((t) => `<span class="mini-tag">${escapeHtml(t)}</span>`).join('')}</div>
+          <div class="card-actions">
+            ${p.phone ? `<a class="btn btn-soft" href="tel:${escapeHtml(p.phone.replace(/[^0-9]/g, ''))}">전화</a>` : `<button type="button" class="btn btn-soft" data-action="nophone">전화</button>`}
+            <a class="btn btn-naver" href="${naverMapUrl(p)}" target="_blank" rel="noopener noreferrer">길찾기</a>
+            <button type="button" class="btn btn-outline" data-action="detail" data-id="${escapeHtml(p.id)}">상세</button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    document.getElementById('sidoSelect').addEventListener('change', () => fetchPharmacies());
+    document.getElementById('pharmacySearch').addEventListener('input', (e) => {
+      pharmacyQuery = e.target.value;
+      document.getElementById('pharmacyClear').classList.toggle('visible', pharmacyQuery.length > 0);
+      renderPharmacies();
+    });
+    document.getElementById('pharmacyClear').addEventListener('click', () => {
+      pharmacyQuery = ''; document.getElementById('pharmacySearch').value = '';
+      document.getElementById('pharmacyClear').classList.remove('visible'); renderPharmacies();
+    });
+    document.getElementById('pharmacyFilters').addEventListener('click', (e) => {
+      const chip = e.target.closest('.chip'); if (!chip) return;
+      pharmacyFilter = chip.dataset.filter;
+      document.querySelectorAll('#pharmacyFilters .chip').forEach((c) => c.classList.toggle('active', c === chip));
+      renderPharmacies();
+    });
+    document.getElementById('nearbyToggle').addEventListener('click', () => {
+      sortByNearby = !sortByNearby;
+      document.getElementById('nearbySwitch').classList.toggle('on', sortByNearby);
+      document.getElementById('nearbyToggle').setAttribute('aria-pressed', String(sortByNearby));
+      document.getElementById('sortLabel').textContent = sortByNearby ? (userLocation ? 'GPS 기준 가까운 순' : '가까운 순 정렬') : '심야·야간 우선 순';
+      renderPharmacies();
+    });
+    document.getElementById('gpsBtn').addEventListener('click', () => {
+      if (!navigator.geolocation) {
+        showToast('이 브라우저는 GPS 위치 기능을 지원하지 않습니다.');
+        return;
+      }
+      showToast('현재 위치를 확인하는 중...');
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          userLocation = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+          sortByNearby = true;
+          document.getElementById('gpsBtn').classList.add('active');
+          document.getElementById('nearbySwitch').classList.add('on');
+          document.getElementById('sortLabel').textContent = 'GPS 기준 가까운 순';
+          recomputeDistances();
+          renderPharmacies();
+          showToast('내 위치 기준으로 거리를 다시 계산했습니다.');
+          if (pharmacySource === 'live') fetchPharmacies();
+        },
+        () => {
+          showToast('위치 권한이 거부되었습니다. 기본 거리순으로 표시합니다.');
+        },
+        { enableHighAccuracy: true, timeout: 7000 }
+      );
+    });
+
+    document.getElementById('pharmacyList').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-action]'); if (!btn) return;
+      if (btn.dataset.action === 'nophone') { showToast('등록된 전화번호가 없습니다.'); return; }
+      const p = pharmacies.find((item) => String(item.id) === String(btn.dataset.id));
+      if (p) openPharmacyModal(p);
+    });
+
+    function openPharmacyModal(p) {
+      document.getElementById('modalBadge').innerHTML = statusBadgeHtml(p);
+      document.getElementById('modalTitle').textContent = p.name;
+      document.getElementById('modalAddr').textContent = `${p.address}${p.distanceKm !== null && p.distanceKm !== undefined ? ` · ${Number(p.distanceKm).toFixed(1)}km` : ''}`;
+      document.getElementById('modalBody').innerHTML = `
+        <div class="tag-row" style="margin-bottom:12px;">${(p.tags || []).map((t) => `<span class="mini-tag">${escapeHtml(t)}</span>`).join('')}</div>
+        <div style="font-size:13px;font-weight:800;color:var(--teal-900);margin-bottom:4px;">요일별 운영시간</div>
+        <table class="hours-table">${(p.weekly || []).map((r, i) => `<tr class="${i === 0 ? 'today' : ''}"><td>${escapeHtml(r[0])}</td><td>${escapeHtml(r[1])}</td></tr>`).join('')}</table>
+        <div style="margin-top:12px;background:var(--surface-soft);border:1px solid var(--border-teal);border-radius:10px;padding:10px 12px;font-size:12.5px;color:var(--teal-900);">${escapeHtml(p.note || '')}</div>
+        <div class="map-links">
+          <a class="btn btn-naver" href="${naverMapUrl(p)}" target="_blank" rel="noopener noreferrer">네이버지도 길찾기</a>
+          <a class="btn btn-kakao" href="${kakaoMapUrl(p)}" target="_blank" rel="noopener noreferrer">카카오맵 길찾기</a>
+        </div>
+        ${p.phone ? `<a class="btn btn-primary" style="width:100%;margin-top:8px;" href="tel:${escapeHtml(p.phone.replace(/[^0-9]/g, ''))}">전화 연결 (${escapeHtml(p.phone)})</a>` : ''}
+      `;
+      document.getElementById('pharmacyModal').classList.add('open');
+    }
+    document.getElementById('modalCloseBtn').addEventListener('click', () => document.getElementById('pharmacyModal').classList.remove('open'));
+    document.getElementById('pharmacyModal').addEventListener('click', (e) => { if (e.target.id === 'pharmacyModal') e.currentTarget.classList.remove('open'); });
+
+    // =========================================================================
+    // 복약 검색
+    // =========================================================================
+    function renderMeds(overrideList = null) {
+      const base = overrideList || medicines;
+      const q = medQuery.trim().toLowerCase();
+      const list = base.filter((m) => {
+        if (medTag !== '전체' && !(m.categories || []).includes(medTag)) return false;
+        if (!overrideList && q) {
+          const hay = [m.name, m.maker, ...(m.keywords || []), ...(m.ingredients || []), m.efficacy].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      document.getElementById('medCount').textContent = `${list.length}건`;
+      const container = document.getElementById('medList');
+      if (!list.length) {
+        container.innerHTML = `<div class="empty-state"><strong>일치하는 의약품이 없습니다</strong>다른 약품명이나 증상으로 검색해 보세요.</div>`;
+        return;
+      }
+      container.innerHTML = list.map((m) => {
+        const added = state.pillbox.includes(m.id);
+        return `
+          <article class="card">
+            <span class="med-cat">${escapeHtml((m.categories || ['일반의약품']).join(' · '))}</span>
+            <div class="med-name">${escapeHtml(m.name)}</div>
+            <div class="med-maker">${escapeHtml(m.maker)}</div>
+            <div class="med-ingredients">${(m.ingredients || []).map((i) => `<span class="ing-pill">성분: ${escapeHtml(i)}</span>`).join('')}</div>
+            <div class="eyak-grid">
+              <div class="eyak-item"><div class="eyak-label">효능·효과</div><div class="eyak-text">${escapeHtml(m.efficacy)}</div></div>
+              <div class="eyak-item"><div class="eyak-label">용법·용량</div><div class="eyak-text">${escapeHtml(m.dosage)}</div></div>
+              <div class="eyak-item warn"><div class="eyak-label">주요 주의사항</div><div class="eyak-text">${escapeHtml(m.precaution)}</div></div>
+              <div class="eyak-item danger"><div class="eyak-label">함께 먹으면 주의할 성분</div><div class="eyak-text">${escapeHtml(m.interaction)}</div></div>
+              <div class="eyak-item"><div class="eyak-label">보관법</div><div class="eyak-text">${escapeHtml(m.storage)}</div></div>
+            </div>
+            <div class="med-footer">
+              <button type="button" class="btn ${added ? 'btn-added' : 'btn-primary'}" data-toggle-pill="${escapeHtml(m.id)}">
+                ${added ? '✓ 내 복약함에 담김 (해제)' : '+ 내 복약함에 추가'}
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('medSearch').addEventListener('input', (e) => {
+      medQuery = e.target.value;
+      document.getElementById('medClear').classList.toggle('visible', medQuery.length > 0);
+      renderMeds();
+    });
+    document.getElementById('medSearch').addEventListener('keydown', (e) => { if (e.key === 'Enter') fetchDrugs(medQuery); });
+    document.getElementById('medSearchBtn').addEventListener('click', () => fetchDrugs(medQuery));
+    document.getElementById('medClear').addEventListener('click', () => {
+      medQuery = ''; document.getElementById('medSearch').value = '';
+      document.getElementById('medClear').classList.remove('visible'); renderMeds();
+    });
+    document.getElementById('symptomTags').addEventListener('click', (e) => {
+      const chip = e.target.closest('.chip'); if (!chip) return;
+      medTag = chip.dataset.tag;
+      document.querySelectorAll('#symptomTags .chip').forEach((c) => c.classList.toggle('active', c === chip));
+      renderMeds();
+    });
+    document.getElementById('medList').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-toggle-pill]'); if (!btn) return;
+      const id = btn.dataset.togglePill;
+      const med = medicines.find((m) => String(m.id) === String(id)) || DEMO_MEDICINES.find((m) => m.id === id);
+      if (state.pillbox.includes(id)) {
+        state.pillbox = state.pillbox.filter((x) => x !== id);
+        if (med) showToast(`${med.name}을(를) 내 복약함에서 뺐습니다.`);
+      } else {
+        state.pillbox.push(id);
+        if (med) showToast(`${med.name}을(를) 내 복약함에 추가했습니다.`);
+      }
+      saveState(); renderMeds(); renderChecker();
+    });
+
+    // =========================================================================
+    // 복약 체크·주의
+    // =========================================================================
+    function analyzeWarnings(selectedMeds) {
+      const alerts = [...durAlerts];
+      const ingMap = {};
+      selectedMeds.forEach((m) => (m.ingredients || []).forEach((ing) => {
+        if (!ingMap[ing]) ingMap[ing] = [];
+        ingMap[ing].push(m.name);
+      }));
+      if (ingMap['아세트아미노펜'] && ingMap['아세트아미노펜'].length >= 2) {
+        alerts.push({ level: 'danger', badge: '성분 중복 경고', title: '아세트아미노펜 중복 복용 위험', desc: `${ingMap['아세트아미노펜'].join(', ')}에 아세트아미노펜이 중복 포함되어 있습니다. 1일 최대 4,000mg 초과 시 간손상 위험이 있습니다.` });
+      }
+      if (ingMap['카페인'] && ingMap['카페인'].length >= 2) {
+        alerts.push({ level: 'warn', badge: '성분 중복 주의', title: '카페인 중복 함유 주의', desc: `${ingMap['카페인'].join(', ')}에 카페인이 모두 포함되어 있습니다.` });
+      }
+      const nsaids = selectedMeds.filter((m) => (m.ingredients || []).some((i) => i.includes('NSAIDs')));
+      if (nsaids.length >= 2) {
+        alerts.push({ level: 'danger', badge: '계열 중복 경고', title: '소염진통제(NSAIDs) 중복 복용 주의', desc: `${nsaids.map((m) => m.name).join(', ')} 모두 소염진통제 계열입니다.` });
+      }
+      const alcoholMeds = selectedMeds.filter((m) => (m.flags || []).includes('alcohol'));
+      if (alcoholMeds.length > 0) {
+        alerts.push({ level: 'warn', badge: '음주 주의', title: `복용 중 음주 피하기 (${alcoholMeds.length}종)`, desc: `${alcoholMeds.map((m) => m.name).join(', ')} 복용 중에는 음주를 삼가세요.` });
+      }
+      const drowsyMeds = selectedMeds.filter((m) => (m.flags || []).includes('drowsy'));
+      if (drowsyMeds.length >= 1) {
+        alerts.push({ level: 'warn', badge: '운전 주의', title: `졸음 유발 가능 (${drowsyMeds.length}종)`, desc: `${drowsyMeds.map((m) => m.name).join(', ')} 복용 후 운전·기계 조작에 주의하세요.` });
+      }
+      return alerts;
+    }
+
+    function getChecklistItems() {
+      const items = [];
+      state.pillbox.forEach((id) => {
+        const m = medicines.find((x) => String(x.id) === String(id)) || DEMO_MEDICINES.find((x) => x.id === id);
+        if (!m) return;
+        items.push({ key: `med_${m.id}`, slot: m.defaultSlot || 'morning', title: m.name, note: `${(m.categories || ['복약함']).join(' · ')}`, isCustom: false });
+      });
+      state.customTasks.forEach((t) => items.push({ key: t.id, slot: t.slot, title: t.title, note: t.note || '직접 추가', isCustom: true }));
+      return items;
+    }
+
+    function renderChecker() {
+      const selectedMeds = state.pillbox.map((id) => medicines.find((m) => String(m.id) === String(id)) || DEMO_MEDICINES.find((m) => m.id === id)).filter(Boolean);
+      const alerts = analyzeWarnings(selectedMeds);
+      const items = getChecklistItems();
+      const done = items.filter((it) => Boolean(state.checked[it.key])).length;
+      const rate = items.length ? Math.round((done / items.length) * 100) : 0;
+
+      document.getElementById('statPillCount').textContent = selectedMeds.length;
+      document.getElementById('statWarnCount').textContent = alerts.length;
+      document.getElementById('statCheckRate').textContent = `${rate}%`;
+      document.getElementById('progressText').textContent = `${done} / ${items.length} 완료`;
+      document.getElementById('progressFill').style.width = `${rate}%`;
+
+      const navBadge = document.getElementById('checkerNavBadge');
+      if (alerts.length > 0) {
+        navBadge.textContent = alerts.length;
+        navBadge.classList.add('visible');
+        navBadge.style.background = alerts.some((a) => a.level === 'danger') ? '#b91c1c' : '#d97706';
+      } else navBadge.classList.remove('visible');
+
+      const alertList = document.getElementById('alertList');
+      if (!selectedMeds.length) {
+        alertList.innerHTML = `<div class="alert-box alert-safe"><div><div class="alert-title">내 복약함이 비어 있습니다</div><div class="alert-desc">복약 검색 탭에서 약을 추가하면 중복 성분과 음주·졸음 주의를 자동으로 확인합니다.</div></div></div>`;
+      } else if (!alerts.length) {
+        alertList.innerHTML = `<div class="alert-box alert-safe"><div><div class="alert-title">감지된 중복·병용 경고가 없습니다</div><div class="alert-desc">복용 전 의사·약사와 상담하는 것을 권장합니다.</div></div></div>`;
+      } else {
+        alertList.innerHTML = alerts.map((a) => `<div class="alert-box ${a.level === 'danger' ? 'alert-danger' : 'alert-warn'}"><div><div class="alert-title">${escapeHtml(a.title)} <span class="alert-badge">${escapeHtml(a.badge)}</span></div><div class="alert-desc">${escapeHtml(a.desc)}</div></div></div>`).join('');
+      }
+
+      document.getElementById('pillboxList').innerHTML = selectedMeds.length
+        ? selectedMeds.map((m) => `<div class="pillbox-item"><div><div class="pillbox-name">${escapeHtml(m.name)}</div><div class="pillbox-sub">${escapeHtml((m.ingredients || []).join(', '))}</div></div><button type="button" class="icon-del-btn" data-remove-pill="${escapeHtml(m.id)}" aria-label="삭제">×</button></div>`).join('')
+        : `<div class="empty-state"><strong>담긴 약품이 없습니다</strong>약품 추가 버튼으로 복약 검색 탭에서 담아 보세요.</div>`;
+
+      document.getElementById('checklistContainer').innerHTML = SLOTS.map((slot) => {
+        const slotItems = items.filter((it) => it.slot === slot.id);
+        const slotDone = slotItems.filter((it) => Boolean(state.checked[it.key])).length;
+        return `
+          <div class="slot-card">
+            <div class="slot-head"><div class="slot-title">${slot.label} <span style="font-size:11px;font-weight:600;color:var(--text-muted);">${slot.time}</span></div><span class="slot-count">${slotDone}/${slotItems.length}</span></div>
+            ${slotItems.length ? slotItems.map((it) => {
+              const checked = Boolean(state.checked[it.key]);
+              return `<div class="check-row ${checked ? 'checked' : ''}" data-check-key="${escapeHtml(it.key)}" role="checkbox" aria-checked="${checked}" tabindex="0"><span class="check-box">✓</span><div class="check-text"><div class="check-title">${escapeHtml(it.title)}</div><div class="check-note">${escapeHtml(it.note)}</div></div>${it.isCustom ? `<button type="button" class="btn btn-outline" style="padding:4px 8px;font-size:11px;" data-del-custom="${escapeHtml(it.key)}">삭제</button>` : ''}</div>`;
+            }).join('') : `<div style="font-size:12.2px;color:#94a3b8;padding:4px 2px;">예정된 항목이 없습니다.</div>`}
+          </div>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('checkDurBtn').addEventListener('click', checkDurApi);
+    document.getElementById('goMedSearchBtn').addEventListener('click', () => switchTab('meds'));
+    document.getElementById('pillboxList').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-remove-pill]'); if (!btn) return;
+      const id = btn.dataset.removePill;
+      state.pillbox = state.pillbox.filter((x) => String(x) !== String(id));
+      delete state.checked[`med_${id}`];
+      saveState(); renderChecker(); renderMeds(); showToast('복약함에서 삭제했습니다.');
+    });
+    document.getElementById('checklistContainer').addEventListener('click', (e) => {
+      const delBtn = e.target.closest('button[data-del-custom]');
+      if (delBtn) {
+        const key = delBtn.dataset.delCustom;
+        state.customTasks = state.customTasks.filter((t) => t.id !== key);
+        delete state.checked[key]; saveState(); renderChecker(); showToast('항목을 삭제했습니다.'); return;
+      }
+      const row = e.target.closest('.check-row'); if (!row) return;
+      const key = row.dataset.checkKey;
+      state.checked[key] = !state.checked[key];
+      saveState(); renderChecker();
+    });
+    document.getElementById('resetChecklistBtn').addEventListener('click', () => {
+      state.checked = {}; saveState(); renderChecker(); showToast('체크리스트를 초기화했습니다.');
+    });
+    document.getElementById('customTaskForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('customTaskInput');
+      const title = input.value.trim(); if (!title) return;
+      state.customTasks.push({ id: `c_${Date.now()}`, slot: document.getElementById('customSlot').value, title, note: '직접 추가' });
+      input.value = ''; saveState(); renderChecker(); showToast('체크리스트에 추가했습니다.');
+    });
+
+    // 초기화: 먼저 즉시 렌더링한 뒤 실제 /api/* 호출 시도
+    renderPharmacies();
+    renderMeds();
+    renderChecker();
+    fetchPharmacies();
+  </script>
+</body>
+</html>

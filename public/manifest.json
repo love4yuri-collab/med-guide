@@ -1,0 +1,26 @@
+{
+  "name": "우리동네 복약·야간약국 안심 가이드",
+  "short_name": "안심약국",
+  "description": "공공데이터포털 기반 우리동네 야간·심야 약국 찾기 및 복약 안전 가이드",
+  "lang": "ko",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f8fbfb",
+  "theme_color": "#0d9488",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
