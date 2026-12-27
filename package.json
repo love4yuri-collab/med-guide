@@ -1,7 +1,7 @@
 {
   "name": "sejong-med-guide-vercel",
   "version": "1.0.0",
-  "description": "우리동네 복약·야간약국 안심 가이드 - 공공데이터포털(data.go.kr) 기반 PWA 및 Vercel Serverless Functions 배포 패키지",
+  "description": "우리동네 약국 안심가이드 - 공공데이터포털(data.go.kr) 기반 PWA 및 Vercel Serverless Functions 배포 패키지",
   "private": true,
   "type": "module",
   "scripts": {
