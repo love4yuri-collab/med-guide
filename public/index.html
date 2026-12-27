@@ -250,6 +250,14 @@
     .dist-badge { margin-left: auto; font-size: 11.5px; font-weight: 800; color: var(--teal-700); background: var(--teal-50); padding: 2px 8px; border-radius: var(--radius-pill); white-space: nowrap; }
 
     .tag-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 9px; }
+    .mini-tag.late { background: var(--blue-bg); color: var(--blue-text); border-color: var(--blue-border); }
+    .mini-tag.holiday { background: var(--amber-bg); color: var(--amber-text); border-color: var(--amber-border); }
+    .special-info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin: 10px 0 12px; }
+    .special-info-box { border-radius: 10px; padding: 8px 10px; border: 1px solid var(--border); background: #f8fafc; }
+    .special-info-box.active-late { background: var(--blue-bg); border-color: var(--blue-border); color: var(--blue-text); }
+    .special-info-box.active-holiday { background: var(--amber-bg); border-color: var(--amber-border); color: var(--amber-text); }
+    .special-info-label { font-size: 10.5px; font-weight: 700; opacity: 0.85; }
+    .special-info-value { font-size: 12px; font-weight: 800; margin-top: 2px; }
     .mini-tag { font-size: 11px; font-weight: 600; color: var(--text-secondary); background: var(--surface-muted); padding: 3px 8px; border-radius: 7px; }
 
     .card-actions { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-top: 12px; padding-top: 11px; border-top: 1px dashed var(--border); }
@@ -600,7 +608,7 @@
         id: 'd1', name: '도담 달빛온누리약국 (예시)', dong: '도담동',
         address: '세종특별자치시 보듬3로 95 (도담동, 1층)', lat: 36.5171, lng: 127.2612,
         distanceKm: 0.35, phone: '044-000-1001', status: 'open', statusText: '영업중',
-        todayHours: '오늘 09:00 ~ 23:00', isOpenNow: true, isNight: true, isLateHoliday: true,
+        todayHours: '오늘 09:00 ~ 23:00', isOpenNow: true, isNight: true, isLateNight: true, hasHolidayHours: true, holidayHours: '10:00 ~ 22:00', isLateHoliday: true,
         tags: ['야간 상비약', '소아과 처방', '공휴일 운영'],
         note: '데모 예시 데이터입니다. 방문 전 전화로 영업 여부를 확인하세요.',
         weekly: [['월~금', '09:00 ~ 23:00'], ['토요일', '09:00 ~ 22:00'], ['일·공휴일', '10:00 ~ 22:00']],
@@ -609,7 +617,7 @@
         id: 'd2', name: '나성 안심심야약국 (예시)', dong: '나성동',
         address: '세종특별자치시 나성북1로 51 (나성동, 상가 102호)', lat: 36.4892, lng: 127.2607,
         distanceKm: 0.82, phone: '044-000-1002', status: 'late', statusText: '심야·휴일',
-        todayHours: '오늘 13:00 ~ 01:00', isOpenNow: true, isNight: true, isLateHoliday: true,
+        todayHours: '오늘 13:00 ~ 01:00', isOpenNow: true, isNight: true, isLateNight: true, hasHolidayHours: true, holidayHours: '14:00 ~ 24:00', isLateHoliday: true,
         tags: ['심야 01시까지', '해열·소화 상비약', '응급 처치용품'],
         note: '심야 시간대에는 일반의약품 구매 중심으로 운영될 수 있습니다.',
         weekly: [['월~금', '13:00 ~ 01:00'], ['토요일', '14:00 ~ 01:00'], ['일·공휴일', '14:00 ~ 24:00']],
@@ -618,7 +626,7 @@
         id: 'd3', name: '보람 튼튼약국 (예시)', dong: '보람동',
         address: '세종특별자치시 시청대로 171 (보람동, 1층)', lat: 36.4796, lng: 127.2891,
         distanceKm: 1.4, phone: '044-000-1003', status: 'night', statusText: '야간운영',
-        todayHours: '오늘 09:00 ~ 22:00', isOpenNow: true, isNight: true, isLateHoliday: false,
+        todayHours: '오늘 09:00 ~ 22:00', isOpenNow: true, isNight: true, isLateNight: false, hasHolidayHours: false, holidayHours: null, isLateHoliday: false,
         tags: ['야간(~22시)', '만성질환 조제', '복약 상담'],
         note: '평일 저녁 22시까지 운영 예시입니다.',
         weekly: [['월~금', '09:00 ~ 22:00'], ['토요일', '09:00 ~ 18:00'], ['일·공휴일', '휴무']],
@@ -627,7 +635,7 @@
         id: 'd4', name: '새롬 바른약국 (예시)', dong: '새롬동',
         address: '세종특별자치시 새롬중앙로 34 (새롬동, 105호)', lat: 36.4851, lng: 127.2498,
         distanceKm: 1.15, phone: '044-000-1004', status: 'open', statusText: '영업중',
-        todayHours: '오늘 09:00 ~ 20:00', isOpenNow: true, isNight: false, isLateHoliday: false,
+        todayHours: '오늘 09:00 ~ 20:00', isOpenNow: true, isNight: false, isLateNight: false, hasHolidayHours: false, holidayHours: null, isLateHoliday: false,
         tags: ['소아 해열제', '이비인후과 처방', '주차 가능'],
         note: '어린이 시럽형 상비약 상담 가능 예시입니다.',
         weekly: [['월~금', '09:00 ~ 20:00'], ['토요일', '09:00 ~ 16:00'], ['일·공휴일', '휴무']],
@@ -636,7 +644,7 @@
         id: 'd5', name: '어진 중앙메디칼약국 (예시)', dong: '어진동',
         address: '세종특별자치시 도움3로 105 (어진동, 1층)', lat: 36.5042, lng: 127.2621,
         distanceKm: 0.65, phone: '044-000-1005', status: 'open', statusText: '영업중',
-        todayHours: '오늘 08:30 ~ 21:00', isOpenNow: true, isNight: false, isLateHoliday: true,
+        todayHours: '오늘 08:30 ~ 21:00', isOpenNow: true, isNight: false, isLateNight: false, hasHolidayHours: true, holidayHours: '10:00 ~ 18:00', isLateHoliday: true,
         tags: ['공휴일 당번', '직장인 상비약'],
         note: '공휴일 당번 운영 여부는 전화 확인이 필요합니다.',
         weekly: [['월~금', '08:30 ~ 21:00'], ['토요일', '09:00 ~ 17:00'], ['일·공휴일', '10:00 ~ 18:00']],
@@ -645,7 +653,7 @@
         id: 'd6', name: '한솔 첫마을온누리약국 (예시)', dong: '한솔동',
         address: '세종특별자치시 노을3로 19 (한솔동, 1층)', lat: 36.4793, lng: 127.2535,
         distanceKm: 1.9, phone: '044-000-1007', status: 'closed', statusText: '영업종료',
-        todayHours: '오늘 09:00 ~ 18:30 (마감)', isOpenNow: false, isNight: false, isLateHoliday: false,
+        todayHours: '오늘 09:00 ~ 18:30 (마감)', isOpenNow: false, isNight: false, isLateNight: false, hasHolidayHours: false, holidayHours: null, isLateHoliday: false,
         tags: ['내과 처방', '한방 제제'],
         note: '금일 영업이 마감되었습니다.',
         weekly: [['월~금', '09:00 ~ 18:30'], ['토요일', '09:00 ~ 13:00'], ['일·공휴일', '휴무']],
@@ -851,6 +859,22 @@
       return `<span class="status-badge ${map[p.status] || 'status-open'}"><span class="status-dot"></span>${escapeHtml(p.statusText)}</span>`;
     }
 
+    function renderPharmacyTagsHtml(p) {
+      const pills = [];
+      if (p.isLateNight) {
+        pills.push('<span class="mini-tag late">심야 운영</span>');
+      }
+      if (p.hasHolidayHours) {
+        const hLabel = p.holidayHours ? `공휴일 ${escapeHtml(p.holidayHours)}` : '공휴일 운영';
+        pills.push(`<span class="mini-tag holiday">${hLabel}</span>`);
+      }
+      (p.tags || []).forEach((t) => {
+        if ((t === '심야 운영' && p.isLateNight) || (t === '공휴일 운영' && p.hasHolidayHours)) return;
+        pills.push(`<span class="mini-tag">${escapeHtml(t)}</span>`);
+      });
+      return pills.join('');
+    }
+
     function recomputeDistances() {
       if (!userLocation) return;
       pharmacies = pharmacies.map((p) => {
@@ -973,8 +997,8 @@
       const q = pharmacyQuery.trim().toLowerCase();
       let list = pharmacies.filter((p) => {
         if (pharmacyFilter === 'open' && !p.isOpenNow) return false;
-        if (pharmacyFilter === 'night' && !p.isNight) return false;
-        if (pharmacyFilter === 'late' && !p.isLateHoliday) return false;
+        if (pharmacyFilter === 'night' && !(p.isOpenNow && p.isNight)) return false;
+        if (pharmacyFilter === 'late' && !(p.isOpenNow && p.isLateHoliday)) return false;
         if (q) {
           const hay = [p.name, p.dong, p.address, ...(p.tags || [])].join(' ').toLowerCase();
           if (!hay.includes(q)) return false;
@@ -1016,7 +1040,7 @@
               <span>${escapeHtml(p.address)}</span>
             </div>
           </div>
-          <div class="tag-row">${(p.tags || []).map((t) => `<span class="mini-tag">${escapeHtml(t)}</span>`).join('')}</div>
+          <div class="tag-row">${renderPharmacyTagsHtml(p)}</div>
           <div class="card-actions">
             ${p.phone ? `<a class="btn btn-soft" href="tel:${escapeHtml(p.phone.replace(/[^0-9]/g, ''))}">전화</a>` : `<button type="button" class="btn btn-soft" data-action="nophone">전화</button>`}
             <a class="btn btn-naver" href="${naverMapUrl(p)}" target="_blank" rel="noopener noreferrer">길찾기</a>
@@ -1086,7 +1110,17 @@
       document.getElementById('modalTitle').textContent = p.name;
       document.getElementById('modalAddr').textContent = `${p.address}${p.distanceKm !== null && p.distanceKm !== undefined ? ` · ${Number(p.distanceKm).toFixed(1)}km` : ''}`;
       document.getElementById('modalBody').innerHTML = `
-        <div class="tag-row" style="margin-bottom:12px;">${(p.tags || []).map((t) => `<span class="mini-tag">${escapeHtml(t)}</span>`).join('')}</div>
+        <div class="tag-row" style="margin-bottom:8px;">${renderPharmacyTagsHtml(p)}</div>
+        <div class="special-info-grid">
+          <div class="special-info-box ${p.isLateNight ? 'active-late' : ''}">
+            <div class="special-info-label">심야 운영 (23시+·자정)</div>
+            <div class="special-info-value">${p.isLateNight ? '운영' : '해당 없음'}</div>
+          </div>
+          <div class="special-info-box ${p.hasHolidayHours ? 'active-holiday' : ''}">
+            <div class="special-info-label">공휴일 운영</div>
+            <div class="special-info-value">${p.hasHolidayHours ? escapeHtml(p.holidayHours || '운영 (시간 확인)') : '미등록·휴무'}</div>
+          </div>
+        </div>
         <div style="font-size:13px;font-weight:800;color:var(--teal-900);margin-bottom:4px;">요일별 운영시간</div>
         <table class="hours-table">${(p.weekly || []).map((r, i) => `<tr class="${i === 0 ? 'today' : ''}"><td>${escapeHtml(r[0])}</td><td>${escapeHtml(r[1])}</td></tr>`).join('')}</table>
         <div style="margin-top:12px;background:var(--surface-soft);border:1px solid var(--border-teal);border-radius:10px;padding:10px 12px;font-size:12.5px;color:var(--teal-900);">${escapeHtml(p.note || '')}</div>

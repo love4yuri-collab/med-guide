@@ -53,14 +53,18 @@ function normalizePharmacy(item, index, userLat, userLng, kst, fallbackSido = ''
     }
   }
 
-  // 야간(~22시+), 심야·공휴일 여부 계산
+  // 야간(~22시+), 심야(23시+·자정 넘김), 공휴일 운영시간 여부 계산
+  const holidayStart = formatHhmm(item.dutyTime8s);
+  const holidayEnd = formatHhmm(item.dutyTime8c);
+  const hasHolidayHours = Boolean(holidayStart && holidayEnd);
+  const holidayHours = hasHolidayHours ? `${holidayStart} ~ ${holidayEnd}` : null;
+  const isLateNight = endMin !== null && (endMin >= 23 * 60 || endMin < startMin);
   const isNight = endMin !== null && (endMin >= 22 * 60 || endMin < startMin);
-  const hasHoliday = Boolean(item.dutyTime8s && item.dutyTime8c);
-  const isLateHoliday = hasHoliday || (endMin !== null && (endMin >= 23 * 60 || endMin < startMin));
+  const isLateHoliday = hasHolidayHours || isLateNight;
 
   let status = 'closed';
   let statusText = '영업종료';
-  if (isOpenNow && isLateHoliday && endMin !== null && (endMin >= 23 * 60 || endMin < startMin)) {
+  if (isOpenNow && isLateNight) {
     status = 'late';
     statusText = '심야·휴일';
   } else if (isOpenNow && isNight) {
@@ -85,9 +89,9 @@ function normalizePharmacy(item, index, userLat, userLng, kst, fallbackSido = ''
       : null;
 
   const tags = [];
-  if (isNight) tags.push('야간 운영');
-  if (hasHoliday) tags.push('공휴일 운영');
-  if (endMin !== null && (endMin >= 23 * 60 || endMin < startMin)) tags.push('심야 운영');
+  if (isLateNight) tags.push('심야 운영');
+  else if (isNight) tags.push('야간 운영');
+  if (hasHolidayHours) tags.push('공휴일 운영');
   if (item.dutyEtc) tags.push('비고 안내');
   if (tags.length === 0) tags.push('일반 약국');
 
@@ -105,6 +109,9 @@ function normalizePharmacy(item, index, userLat, userLng, kst, fallbackSido = ''
     todayHours: startStr && endStr ? `오늘 ${startStr} ~ ${endStr}` : '오늘 운영시간 정보 없음',
     isOpenNow,
     isNight,
+    isLateNight,
+    hasHolidayHours,
+    holidayHours,
     isLateHoliday,
     tags,
     note: item.dutyEtc || '실제 운영 여부 및 상비약 재고는 방문 전 전화로 확인해 주세요.',
