@@ -392,6 +392,109 @@
     .hours-table td:first-child { font-weight: 700; color: var(--text-secondary); width: 72px; }
     .hours-table tr.today td { color: var(--teal-700); font-weight: 800; background: var(--teal-50); }
     .map-links { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+
+    /* 큰글자 모드 토글 버튼 & 어르신용 가독성 스타일 */
+    .header-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .senior-toggle {
+      display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+      padding: 5px 9px; border-radius: var(--radius-pill);
+      font-size: 11px; font-weight: 800; line-height: 1;
+      border: 1.5px solid var(--border-teal);
+      background: var(--surface); color: var(--teal-700);
+      white-space: nowrap; flex-shrink: 0;
+      transition: all 0.16s ease;
+    }
+    .senior-toggle.active {
+      background: var(--teal-700); color: #fff; border-color: var(--teal-700);
+      box-shadow: 0 2px 8px rgba(15, 118, 110, 0.28);
+    }
+
+    html.senior-mode {
+      --text-secondary: #1e293b;
+      --text-muted: #334155;
+      --nav-height: 76px;
+    }
+    html.senior-mode body { font-size: 17px; line-height: 1.62; overflow-x: clip; }
+    html.senior-mode .app-shell,
+    html.senior-mode .app-main { overflow-x: clip; }
+    html.senior-mode .app-header { padding: 14px 14px 12px; }
+    html.senior-mode .header-top { flex-wrap: wrap; gap: 8px; }
+    html.senior-mode .brand { flex: 1 1 190px; }
+    html.senior-mode .brand-title { font-size: 18px; white-space: normal; line-height: 1.25; }
+    html.senior-mode .brand-subtitle { font-size: 13.5px; }
+    html.senior-mode .header-actions { margin-left: auto; flex-wrap: wrap; justify-content: flex-end; }
+    html.senior-mode .source-badge { font-size: 12.5px; padding: 5px 10px; }
+    html.senior-mode .senior-toggle { font-size: 13.5px; padding: 8px 12px; min-height: 36px; }
+    html.senior-mode .notice-banner { font-size: 14px; line-height: 1.5; padding: 9px 11px; }
+
+    html.senior-mode .sido-select,
+    html.senior-mode .sigungu-select { font-size: 16px; min-height: 48px; padding: 10px 11px; }
+    html.senior-mode .search-input { font-size: 16.5px; min-height: 48px; padding: 12px 38px 12px 40px; }
+    html.senior-mode .form-input,
+    html.senior-mode .form-select { font-size: 16px; min-height: 46px; padding: 10px 11px; }
+    html.senior-mode .form-row { flex-wrap: wrap; }
+    html.senior-mode .form-row .form-input { flex: 1 1 160px; }
+
+    html.senior-mode .chip { font-size: 14.5px; padding: 9px 14px; min-height: 40px; }
+    html.senior-mode .chips-row { flex-wrap: wrap; overflow-x: visible; gap: 7px; }
+    html.senior-mode .control-label { font-size: 14.5px; }
+    html.senior-mode .gps-btn { font-size: 13.5px; padding: 7px 11px; min-height: 38px; }
+    html.senior-mode .section-title { font-size: 17.5px; }
+    html.senior-mode .section-count { font-size: 14px; }
+    html.senior-mode .api-inline-msg { font-size: 14px; line-height: 1.5; padding: 9px 12px; overflow-wrap: anywhere; }
+
+    html.senior-mode .card { padding: 16px; overflow-wrap: anywhere; }
+    html.senior-mode .pharmacy-name { font-size: 18.5px; line-height: 1.35; }
+    html.senior-mode .pharmacy-dong { font-size: 14.5px; }
+    html.senior-mode .status-badge { font-size: 13px; padding: 5px 10px; }
+    html.senior-mode .meta-row { font-size: 15px; line-height: 1.55; }
+    html.senior-mode .dist-badge { font-size: 13px; padding: 3px 8px; }
+    html.senior-mode .mini-tag { font-size: 13px; padding: 4px 10px; }
+
+    html.senior-mode .btn { font-size: 15px; min-height: 46px; padding: 11px 12px; }
+    html.senior-mode .btn-load-more { font-size: 16px; min-height: 50px; padding: 13px 14px; }
+    html.senior-mode .load-more-meta { font-size: 14.5px; }
+    html.senior-mode .card-actions { gap: 8px; }
+
+    html.senior-mode .med-cat { font-size: 13px; }
+    html.senior-mode .med-name { font-size: 19px; line-height: 1.35; }
+    html.senior-mode .med-maker { font-size: 14px; }
+    html.senior-mode .ing-pill { font-size: 13.5px; padding: 4px 10px; }
+    html.senior-mode .eyak-label { font-size: 13.5px; }
+    html.senior-mode .eyak-text { font-size: 15px; line-height: 1.6; }
+
+    html.senior-mode .stat-val { font-size: 24px; }
+    html.senior-mode .stat-lbl { font-size: 13px; }
+    html.senior-mode .progress-head { font-size: 14px; }
+    html.senior-mode .alert-badge { font-size: 12.5px; }
+    html.senior-mode .alert-title { font-size: 15.5px; line-height: 1.4; }
+    html.senior-mode .alert-desc { font-size: 14.5px; line-height: 1.55; }
+    html.senior-mode .slot-title { font-size: 16.5px; }
+    html.senior-mode .slot-count { font-size: 14px; }
+    html.senior-mode .check-box { width: 26px; height: 26px; }
+    html.senior-mode .check-title { font-size: 16px; line-height: 1.45; }
+    html.senior-mode .check-note { font-size: 13.5px; }
+    html.senior-mode .empty-state { font-size: 15.5px; line-height: 1.55; }
+    html.senior-mode .empty-state strong { font-size: 17px; }
+
+    html.senior-mode .nav-btn { font-size: 13px; gap: 4px; padding: 6px 2px; }
+    html.senior-mode .nav-btn svg { width: 24px; height: 24px; }
+    html.senior-mode .nav-badge { font-size: 11.5px; min-width: 19px; height: 19px; }
+
+    html.senior-mode .modal-sheet { padding: 18px 16px 28px; }
+    html.senior-mode #modalTitle { font-size: 21px !important; line-height: 1.35; }
+    html.senior-mode #modalAddr { font-size: 15.5px !important; line-height: 1.5; }
+    html.senior-mode .sheet-close { width: 38px; height: 38px; font-size: 22px; }
+    html.senior-mode .special-info-label { font-size: 12.5px; }
+    html.senior-mode .special-info-value { font-size: 14.5px; }
+    html.senior-mode .hours-table { font-size: 15px; }
+    html.senior-mode .hours-table td:first-child { width: 82px; }
+    html.senior-mode .toast { font-size: 15px; padding: 12px 18px; }
+    @media (max-width: 390px) {
+      html.senior-mode .card-actions { grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+      html.senior-mode .card-actions .btn { padding: 11px 6px; font-size: 14px; }
+      html.senior-mode .map-links { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
@@ -411,9 +514,12 @@
               <div class="brand-subtitle">공공데이터포털 연동 PWA</div>
             </div>
           </div>
-          <div class="source-badge" id="globalSourceBadge">
-            <span class="source-dot"></span>
-            <span id="globalSourceText">확인 중</span>
+          <div class="header-actions">
+            <button type="button" class="senior-toggle" id="seniorModeBtn" aria-pressed="false" title="어르신용 큰글자 모드 전환">큰글자</button>
+            <div class="source-badge" id="globalSourceBadge">
+              <span class="source-dot"></span>
+              <span id="globalSourceText">확인 중</span>
+            </div>
           </div>
         </div>
         <div class="notice-banner" role="note">
@@ -799,6 +905,32 @@
       경상남도: ['거제시','거창군','고성군','김해시','남해군','밀양시','사천시','산청군','양산시','의령군','진주시','창녕군','창원시','통영시','하동군','함안군','함양군','합천군'],
       제주특별자치도: ['서귀포시','제주시'],
     };
+
+    const SENIOR_MODE_KEY = 'sejong_med_guide_senior_mode';
+    function applySeniorMode(enabled, announce = false) {
+      document.documentElement.classList.toggle('senior-mode', enabled);
+      document.body.classList.toggle('senior-mode', enabled);
+      const btn = document.getElementById('seniorModeBtn');
+      if (btn) {
+        btn.classList.toggle('active', enabled);
+        btn.setAttribute('aria-pressed', String(enabled));
+        btn.textContent = enabled ? '큰글자 ON' : '큰글자';
+      }
+      try { localStorage.setItem(SENIOR_MODE_KEY, enabled ? '1' : '0'); } catch {}
+      if (announce) showToast(enabled ? '큰글자 모드가 켜졌습니다.' : '기본 글자 크기로 돌아왔습니다.');
+    }
+    try {
+      applySeniorMode(localStorage.getItem(SENIOR_MODE_KEY) === '1', false);
+    } catch {
+      applySeniorMode(false, false);
+    }
+    const _seniorBtn = document.getElementById('seniorModeBtn');
+    if (_seniorBtn) {
+      _seniorBtn.addEventListener('click', () => {
+        const next = !document.documentElement.classList.contains('senior-mode');
+        applySeniorMode(next, true);
+      });
+    }
 
     const PHARMACY_PAGE_SIZE = 60;
     let currentPage = 1;
